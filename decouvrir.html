@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c49a6c">
+  <title>À découvrir · Mon atelier créatif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <main>
+    <h1>À découvrir</h1>
+    <p class="devise"><a href="./">← Retour à mon atelier</a></p>
+
+    <p class="vide" id="non-connecte" hidden>Connecte-toi d'abord sur la <a href="./">page de l'atelier</a>.</p>
+
+    <div id="contenu" hidden>
+      <form class="feuille" id="formulaire">
+        <label for="categorie">Catégorie</label>
+        <select id="categorie"></select>
+
+        <div id="zone-recherche">
+          <label for="recherche">Un nom ou un lien</label>
+          <input id="recherche" type="search" maxlength="300" autocomplete="off" placeholder="Tape ou colle ici">
+          <p class="message" id="message-recherche" role="status"></p>
+          <ul class="resultats" id="resultats"></ul>
+        </div>
+
+        <label for="titre">Titre</label>
+        <input id="titre" type="text" maxlength="200" required>
+        <label for="auteur" id="label-auteur">Auteur</label>
+        <input id="auteur" type="text" maxlength="200">
+        <label for="image">Adresse de l'image</label>
+        <input id="image" type="url" maxlength="1000" placeholder="https://… (facultatif)">
+        <img class="apercu" id="apercu" alt="Aperçu" hidden>
+        <label for="lien">Lien</label>
+        <input id="lien" type="url" maxlength="1000" placeholder="https://… (facultatif)">
+        <label for="statut">Statut</label>
+        <select id="statut">
+          <option value="a_decouvrir">À découvrir</option>
+          <option value="decouvert">Découvert</option>
+        </select>
+        <button type="submit" id="enregistrer">Ajouter à ma liste</button>
+        <div class="centre"><button type="button" class="lien" id="annuler">Vider le formulaire</button></div>
+        <p class="message" id="message" role="status"></p>
+      </form>
+
+      <form class="feuille" id="nouvelle-categorie">
+        <label for="nom-categorie">Créer une catégorie</label>
+        <input id="nom-categorie" type="text" maxlength="40" required placeholder="Podcasts, expos…">
+        <button type="submit">Créer</button>
+        <p class="message" id="message-categorie" role="status"></p>
+      </form>
+
+      <h2>Ma liste</h2>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie"></div>
+      <div class="centre"><button type="button" class="lien" id="supprimer-categorie" hidden>Supprimer cette catégorie vide</button></div>
+      <ul class="liste" id="liste"></ul>
+      <p class="vide" id="vide" hidden>Rien ici pour l'instant.</p>
+    </div>
+
+    <p class="credits">Films et séries : <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+      Livres : Google Books. Musique : Spotify.</p>
+  </main>
+
+  <script src="vendor/supabase-2.121.0.js?v=5"></script>
+  <script src="config.js?v=5"></script>
+  <script src="donnees.js?v=5"></script>
+  <script src="decouvrir-donnees.js?v=5"></script>
+  <script src="decouvrir.js?v=5"></script>
+</body>
+</html>

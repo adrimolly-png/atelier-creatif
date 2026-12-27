@@ -193,3 +193,41 @@ input[type="file"] { padding: .6rem 0; font-size: .9rem; }
 .case.joker { background: #f0e1aa; border-style: solid; }
 .case.manquee { background: #ecd5cb; color: var(--rouge); border-color: var(--rouge); }
 .case.maintenant { outline: 3px solid var(--rouge); outline-offset: 1px; }
+
+/* Liens de navigation */
+a { color: var(--encre); }
+.onglets a {
+  display: flex; flex: 1; align-items: center; justify-content: center;
+  min-height: 3rem; border-radius: .4rem; background: var(--papier);
+  font-family: var(--main); font-size: 1.4rem; text-align: center; text-decoration: none;
+}
+
+/* Page « À découvrir » */
+.resultats, .liste { list-style: none; margin: 0; padding: 0; }
+.resultats button {
+  display: flex; align-items: center; gap: .6rem; margin: .4rem 0; padding: .4rem;
+  background: #e9dfca; color: var(--encre); font: .95rem system-ui, sans-serif; text-align: left;
+}
+.resultats img { width: 3rem; height: 3rem; object-fit: contain; flex: none; }
+.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1rem; }
+.filtres button {
+  width: auto; min-height: 2.75rem; margin: 0; padding: 0 1rem;
+  background: var(--papier); color: var(--encre);
+}
+.filtres button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+.fiche { display: flex; gap: .75rem; margin-bottom: 1rem; padding: .75rem; background: var(--papier); box-shadow: 0 4px 10px rgb(60 35 10 / .25); }
+/* l'image entière, sans la recadrer (demandé par Spotify pour les pochettes) */
+.fiche > img { width: 5.5rem; height: 8rem; object-fit: contain; object-position: top; flex: none; }
+.infos { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.infos p { margin: 0 0 .2rem; }
+.infos .nom { font-family: var(--main); font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.petit { font-size: .8rem; opacity: .75; }
+.infos .statut {
+  width: auto; min-height: 2.5rem; margin: .25rem 0; padding: 0 .9rem;
+  background: #f0e1aa; color: var(--encre); font-size: 1.2rem;
+}
+.infos .statut.fait { background: #4f6b3a; color: #fff; }
+.infos .actions { justify-content: flex-start; align-items: center; gap: .25rem; }
+.infos .actions a.lien { padding: 0 .5rem; font-size: .9rem; }
+.spotify { padding: .5rem .8rem; border-radius: 2rem; background: #1ed760; color: #000; font-size: .85rem; font-weight: 600; text-decoration: none; }
+.credits { margin-top: 2rem; font-size: .75rem; text-align: center; }
