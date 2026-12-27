@@ -57,11 +57,12 @@ const donnees = {
     garderLiens({});
   },
 
+  // Ses créations, plus celles faites à deux par l'autre : elles comptent pour les deux
   async lister(proprietaire) {
     const { data, error } = await client
       .from("creations")
-      .select("id, date, titre, type, note, photo, evaluation, coup_de_coeur, a_deux")
-      .eq("user_id", proprietaire)
+      .select("id, date, titre, type, note, photo, evaluation, coup_de_coeur, a_deux, user_id")
+      .or("user_id.eq." + proprietaire + ",a_deux.is.true")
       .order("date", { ascending: false })
       .order("created_at", { ascending: false });
     if (error) throw error;

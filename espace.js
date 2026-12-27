@@ -8,8 +8,11 @@ const espace = {
   get autre() { return this.membres.find(m => m.user_id !== this.moi)?.user_id || null; },
   get lectureSeule() { return this.autreChoisi && !!this.autre; },
   get proprietaire() { return this.lectureSeule ? this.autre : this.moi; },
+  prenom(id) {
+    return this.membres.find(m => m.user_id === id)?.prenom.trim() || "";
+  },
   initiale(id) {
-    const prenom = this.membres.find(m => m.user_id === id)?.prenom.trim();
+    const prenom = this.prenom(id);
     return prenom ? prenom[0].toLocaleUpperCase("fr-FR") : "A";
   },
 

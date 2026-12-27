@@ -79,7 +79,8 @@ function polaroid(creation, lien) {
   retirer.addEventListener("click", () => retirerCreation(creation, retirer));
 
   const actions = element("div", "actions");
-  if (!espace.lectureSeule) actions.append(modifier, retirer);
+  // Seule la personne qui l'a notée peut la changer
+  if (!espace.lectureSeule && creation.user_id === espace.moi) actions.append(modifier, retirer);
 
   let cadre;
   if (lien) {
@@ -97,13 +98,15 @@ function polaroid(creation, lien) {
     cadre,
     element("p", "titre", creation.titre),
     element("p", "legende", creation.type + " · sem. " + numeroSemaine(jour) + " · " +
-      format(jour, { day: "numeric", month: "short", year: "numeric" })),
+      format(jour, { day: "numeric", month: "short", year: "numeric" }) +
+      (creation.user_id !== espace.proprietaire && espace.prenom(creation.user_id)
+        ? " · notée par " + espace.prenom(creation.user_id) : "")),
     avis(creation),
     actions,
   );
   if (lien && creation.note) li.insertBefore(element("p", "note", creation.note), actions);
   // Le thème peut présenter la carte autrement
-  document.dispatchEvent(new CustomEvent("atelier:carte", { detail: { li, creation, initiale: espace.initiale(espace.proprietaire) } }));
+  document.dispatchEvent(new CustomEvent("atelier:carte", { detail: { li, creation, initiale: espace.initiale(creation.user_id) } }));
   return li;
 }
 
