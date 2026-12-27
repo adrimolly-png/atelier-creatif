@@ -59,6 +59,7 @@ function afficherListe() {
   }));
   const visibles = elements.filter(e => !filtre || cleDe(e) === filtre);
   $("liste").replaceChildren(...visibles.map(carte));
+  document.dispatchEvent(new CustomEvent("atelier:liste"));
   $("vide").hidden = visibles.length > 0;
   $("supprimer-categorie").hidden = !(perso.some(c => c.id === filtre) && visibles.length === 0);
 }
@@ -106,6 +107,8 @@ function carte(e) {
   );
   texte.append(actions);
   li.append(texte);
+  // Le thème peut présenter la fiche autrement
+  document.dispatchEvent(new CustomEvent("atelier:fiche", { detail: { li, element: e } }));
   return li;
 }
 
@@ -229,7 +232,7 @@ function modifier(e) {
   $("enregistrer").textContent = "Enregistrer les changements";
   $("annuler").textContent = "Annuler la modification";
   $("message").textContent = "";
-  $("formulaire").scrollIntoView({ behavior: "smooth" });
+  $("formulaire").scrollIntoView({ behavior: moinsAnimer.matches ? "auto" : "smooth" });
 }
 
 $("categorie").addEventListener("change", () => {

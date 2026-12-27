@@ -109,9 +109,8 @@
     flamme.setAttribute("aria-hidden", "true");
     flamme.append(el("feu"));
     document.querySelector(".compteur")?.before(flamme);
-    const vide = document.getElementById("vide");
-    if (vide) vide.textContent = theme.textes.vide;
-    const envoyer = document.getElementById("enregistrer");
-    if (envoyer) envoyer.textContent = theme.textes.enregistrer;
+    if (!document.getElementById("mur")) return;   // la suite ne concerne que l'accueil
+    document.getElementById("vide").textContent = theme.textes.vide;
+    document.getElementById("enregistrer").textContent = theme.textes.enregistrer;
   };
 })();

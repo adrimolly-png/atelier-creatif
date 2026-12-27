@@ -1,0 +1,98 @@
+/* « Coin du feu », page « À découvrir ». Les matières viennent de coin-du-feu-matieres.css. */
+:where(:root[data-theme="coin-du-feu"]) {
+  .devise a { text-decoration: none; }
+
+  /* La bibliothèque d'abord, les formulaires ensuite */
+  #contenu:not([hidden]) { display: flex; flex-direction: column; }
+  .raccourci { order: -5; align-self: center; width: auto; margin: 0 0 1.5rem; padding: 0 1.5rem;
+    background: repeating-linear-gradient(92deg, rgb(255 240 200 / .12) 0 1px, #0000 1px 3px), linear-gradient(175deg, #ffd488, #eda43a 45%, #bd7620); }
+  #zone-recherche label { margin-top: 1.25rem; }
+  #contenu > h2 { order: -4; margin: 0 0 1.25rem; }
+  .filtres { order: -3; }
+  #contenu > .centre { order: -2; }
+  .liste { order: -1; }
+  .vide { order: -1; margin: 1rem 0 0; }
+  #formulaire { margin-top: 3rem; scroll-margin-top: 1rem; }
+  #contenu > .choix-theme { order: 1; }
+
+  .filtres button { min-height: 2.75rem; border: 1px solid var(--filet); background: var(--bois); color: var(--creme); font-size: 1rem; }
+  .filtres button[aria-pressed="true"] { background: var(--ambre); border-color: var(--ambre); color: var(--bois); }
+
+  /* ---------- Le meuble ---------- */
+  .liste {
+    display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: .5rem .5rem .75rem;
+    border: .55rem solid #6d452a; border-radius: .6rem;
+    border-image: linear-gradient(120deg, #9a6a40, #5c3922 40%, #7d5232 70%, #4e301d) 1;
+    background: var(--veines), linear-gradient(90deg, #1d110b, #33200f 50%, #1d110b);
+    box-shadow: 0 22px 44px rgb(0 0 0 / .55);
+  }
+  .sur-etagere {
+    display: flex; flex-direction: column; min-width: 0; gap: 0; margin: 0; padding: 0; box-shadow: none;
+    /* la petite lampe au-dessus de chaque place */
+    background: radial-gradient(ellipse 85% 55% at 50% 8%, rgb(255 186 92 / .27), #0000 75%);
+  }
+  .sur-etagere .couverture {
+    position: relative; display: flex; align-items: flex-end; justify-content: center;
+    width: 100%; height: 10.5rem; min-height: 0; margin: 0; padding: .75rem .4rem 0;
+    border: 0; border-radius: 0; background: none;
+  }
+  .objet { position: relative; display: flex; justify-content: center; max-width: 100%; }
+  .couverture img, .reliure {
+    max-width: 100%; max-height: 100%; border-radius: 2px 4px 4px 2px;
+    box-shadow: 0 -1px 0 rgb(255 225 180 / .35) inset, 3px 2px 8px rgb(0 0 0 / .6);
+  }
+  .couverture img { width: auto; height: auto; max-height: 9.5rem; min-height: 0; object-fit: contain; }
+  .reliure {
+    display: grid; place-items: center; width: 5.8rem; height: 8.8rem; padding: .5rem; overflow: hidden;
+    color: #f6e3b4; font: 700 1rem/1.15 var(--titres); text-align: center; overflow-wrap: anywhere;
+    border-left: 5px solid rgb(0 0 0 / .28); outline: 1px solid rgb(240 200 120 / .5); outline-offset: -7px;
+  }
+  .reliure.r0 { background: var(--grain), linear-gradient(160deg, #a63436, #5e1418); }
+  .reliure.r1 { background: var(--grain), linear-gradient(160deg, #2c4272, #121d3b); }
+  .reliure.r2 { background: var(--grain), linear-gradient(160deg, #3d5c3f, #1b2e1e); }
+  .reliure.r3 { background: var(--grain), linear-gradient(160deg, #8b5a24, #4a2d10); }
+  .marque {
+    position: absolute; right: -.45rem; top: -.55rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #d9585a, #8e2024 60%, #5c0f14);
+    color: #ffe3da; font-size: .85rem; box-shadow: 0 2px 4px rgb(0 0 0 / .6);
+  }
+  .planche {
+    display: block; height: .85rem;
+    background: var(--grain), var(--veines), linear-gradient(#c08a55 0 2px, #8a5a34 3px, #5c3922 70%, #3b2416);
+    box-shadow: 0 7px 9px rgb(0 0 0 / .55);
+  }
+  .etiquette {
+    margin: .55rem .25rem .6rem; padding: 0; overflow: hidden; min-height: 2.4em;
+    color: var(--creme); font: 500 .85rem/1.2 var(--texte); text-align: center; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  }
+
+  /* ---------- La fiche, sur une page de papier ---------- */
+  .detail {
+    width: min(92vw, 24rem); max-height: 85vh; padding: 1rem 1.25rem 1.5rem; overflow: auto;
+    border: 0; border-radius: .6rem; color: var(--bois); text-align: center;
+    background: var(--papier-fond); background-blend-mode: var(--papier-melange);
+    box-shadow: inset 0 0 30px rgb(130 88 35 / .3), 0 24px 60px rgb(0 0 0 / .6);
+  }
+  .detail[open] { animation: deplier .3s ease both; }
+  .detail::backdrop { background: rgb(5 8 20 / .75); }
+  .detail .fermer { display: block; margin: 0 0 0 auto; color: var(--cire); }
+  .detail > img { display: block; max-width: 70%; max-height: 14rem; margin: 0 auto 1rem; border-radius: 3px; box-shadow: 0 6px 16px rgb(60 35 10 / .45); }
+  .detail .infos p { margin: 0 0 .25rem; }
+  .detail .nom { font: 700 1.6rem/1.15 var(--titres); }
+  .detail .statut { display: block; width: auto; margin: 1rem auto; padding: 0 1.5rem; background: #e3cc9c; color: var(--bois); border: 1px solid #a9854c; }
+  .detail .statut.fait { background: radial-gradient(circle at 30% 20%, #b73e41, #7a1b1f); border-color: #5c0f14; color: #ffe9e2; }
+  .detail .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1rem; }
+  .detail .lien { color: var(--cire); }
+  .spotify { padding: .55rem 1rem; border-radius: 2rem; background: #1ed760; color: #000; font-weight: 700; text-decoration: none; }
+
+  /* ---------- Recherche et crédits ---------- */
+  .resultats { list-style: none; margin: 0; padding: 0; }
+  .resultats button {
+    display: flex; align-items: center; gap: .75rem; margin: .5rem 0; padding: .5rem; text-align: left;
+    border: 1px solid var(--filet); border-radius: .7rem; background: rgb(13 20 43 / .65); color: var(--creme); font-size: 1rem;
+  }
+  .resultats img { width: 3rem; height: 3.5rem; object-fit: contain; flex: none; }
+  #apercu { border-radius: .3rem; }
+  .credits { margin-top: 2rem; font-size: .8rem; text-align: center; color: rgb(244 233 210 / .75); }
+}
