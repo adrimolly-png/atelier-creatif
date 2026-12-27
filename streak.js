@@ -7,7 +7,7 @@
 // - Une semaine à cheval sur deux mois appartient au mois de son jeudi.
 // - La semaine en cours ne casse rien tant qu'elle n'est pas finie.
 
-const DEBUT_SUIVI = "2027-01-04";   // un lundi
+const DEBUT_SUIVI = "2026-12-21";   // un lundi
 
 const moisDe = lundi => enTexte(plusJours(lundi, 3)).slice(0, 7);
 
