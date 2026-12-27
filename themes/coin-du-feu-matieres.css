@@ -1,0 +1,80 @@
+/* « Coin du feu » : les matières (papier, cire, bois, pierre). Que des images fixes. */
+:where(:root[data-theme="coin-du-feu"]) {
+  & {
+    --relief: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22 viewBox=%220 0 320 320%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.13%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3CfeDiffuseLighting lighting-color=%22%23fff%22 surfaceScale=%22.75%22 diffuseConstant=%221.12%22%3E%3CfeDistantLight azimuth=%2245%22 elevation=%2262%22/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width=%22320%22 height=%22320%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    --taches: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.012%22 numOctaves=%223%22 seed=%227%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.55 0 0 0 0 0.36 0 0 0 0 0.14 1.1 0 0 0 -0.45%22/%3E%3C/filter%3E%3Crect width=%22300%22 height=%22300%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    --fibres: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.5 .08%22 numOctaves=%222%22 seed=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.12 1.2 0 0 0 -0.72%22/%3E%3C/filter%3E%3Crect width=%22220%22 height=%22220%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    --veines: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.005 .1%22 numOctaves=%224%22 seed=%2211%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.05 0 0 0 0 0.02 0 0 0 0 0 2.2 0 0 0 -1.0%22/%3E%3C/filter%3E%3Crect width=%22400%22 height=%22400%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    --reflets: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22 viewBox=%220 0 400 400%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.007 .18%22 numOctaves=%223%22 seed=%224%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.72 0 0 0 0 0.45 0 0 0 0 0.24 1.0 0 0 0 -0.48%22/%3E%3C/filter%3E%3Crect width=%22400%22 height=%22400%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    --grain: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%222%22 seed=%229%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0 0 0 -0.34%22/%3E%3C/filter%3E%3Crect width=%22160%22 height=%22160%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+    --papier-fond: var(--fibres), var(--taches), var(--relief), linear-gradient(160deg, #faf0d8, #e6d0a6);
+    --papier-melange: multiply, multiply, multiply, normal;
+  }
+
+  /* ---------- Bois ---------- */
+  .feuille, .onglets {
+    background: var(--grain), var(--veines), var(--reflets), linear-gradient(170deg, #4a2f1d, #2a1a12 60%, #221510);
+    border-color: #6b4526;
+    box-shadow: 0 18px 40px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 205 140 / .22), inset 0 -3px 8px rgb(0 0 0 / .5), inset 0 0 0 4px rgb(0 0 0 / .22), inset 0 0 0 5px rgb(230 160 90 / .13);
+  }
+  input, select, textarea { box-shadow: inset 0 2px 7px rgb(0 0 0 / .55), 0 1px 0 rgb(255 205 140 / .14); }
+
+  /* Boutons et repères : un laiton légèrement brossé */
+  button[type="submit"], .jours .aujourdhui, .onglets button[aria-pressed="true"], .case.validee {
+    background: repeating-linear-gradient(92deg, rgb(255 240 200 / .12) 0 1px, #0000 1px 3px), linear-gradient(175deg, #ffd488, #eda43a 45%, #bd7620);
+    box-shadow: inset 0 1px 0 rgb(255 245 215 / .8), inset 0 -2px 3px rgb(100 50 5 / .45), 0 3px 8px rgb(0 0 0 / .4);
+  }
+  .case.joker {
+    background: var(--grain), radial-gradient(circle at 35% 25%, #c4484b, #92242a 55%, #63141a);
+    box-shadow: inset 0 1px 0 rgb(255 190 180 / .45), inset 0 -3px 5px rgb(40 0 0 / .5);
+  }
+
+  /* ---------- Papier ---------- */
+  .enveloppe { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22 viewBox=%220 0 160 100%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238a6a3a%22 stop-opacity=%22.02%22/%3E%3Cstop offset=%221%22 stop-color=%22%238a6a3a%22 stop-opacity=%22.2%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22d%22 x1=%221%22 x2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%238a6a3a%22 stop-opacity=%22.02%22/%3E%3Cstop offset=%221%22 stop-color=%22%238a6a3a%22 stop-opacity=%22.2%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22b%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff8e6%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23fff8e6%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%22url%28%23g%29%22 d=%22M0 0L76 54L0 100Z%22/%3E%3Cpath fill=%22url%28%23d%29%22 d=%22M160 0L84 54L160 100Z%22/%3E%3Cpath fill=%22%236b4a1f%22 fill-opacity=%22.16%22 d=%22M0 99L80 45L160 99L160 100L0 100Z%22/%3E%3Cpath fill=%22url%28%23b%29%22 d=%22M0 100L80 48L160 100Z%22/%3E%3Cpath fill=%22none%22 stroke=%22%237a5a2c%22 stroke-opacity=%22.35%22 stroke-width=%22.5%22 d=%22M0 100L80 48L160 100%22/%3E%3C/svg%3E") center / 100% 100%, var(--papier-fond); background-blend-mode: normal, var(--papier-melange); }
+  .enveloppe::after {   /* bords un peu patinés */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: inset 0 0 22px rgb(130 88 35 / .32), inset 0 0 0 1px rgb(120 80 30 / .25);
+  }
+  .enveloppe .rabat { background: none; clip-path: none; filter: drop-shadow(0 3px 3px rgb(80 50 15 / .38)); }
+  .enveloppe .rabat::before {
+    content: ""; position: absolute; inset: 0; border-radius: .5rem .5rem 0 0;
+    clip-path: polygon(0 0, 100% 0, 53% 96%, 50% 100%, 47% 96%);
+    background: linear-gradient(rgb(255 248 228 / .5), rgb(150 105 45 / .2)), var(--papier-fond);
+    background-blend-mode: normal, var(--papier-melange);
+  }
+  .lettre {
+    background:
+      linear-gradient(#0000 calc(33% - 9px), rgb(120 85 35 / .13) 33%, rgb(255 252 240 / .8) calc(33% + 2px), #0000 calc(33% + 12px)),
+      linear-gradient(#0000 calc(68% - 9px), rgb(120 85 35 / .13) 68%, rgb(255 252 240 / .8) calc(68% + 2px), #0000 calc(68% + 12px)),
+      var(--papier-fond);
+    background-blend-mode: normal, normal, var(--papier-melange);
+    box-shadow: inset 0 0 28px rgb(130 88 35 / .28), 0 12px 26px rgb(0 0 0 / .45);
+  }
+  .lettre .photo { background: var(--relief), #e6d2a8; background-blend-mode: multiply; box-shadow: inset 0 2px 8px rgb(100 65 20 / .3); }
+  .lettre .photo.image { padding: .45rem; background: #fbf6ea; box-shadow: 0 3px 10px rgb(60 35 10 / .35); }
+
+  /* ---------- Cire ---------- */
+  .sceau {
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3CradialGradient id=%22c%22 cx=%22.36%22 cy=%22.3%22 r=%22.8%22%3E%3Cstop offset=%220%22 stop-color=%22%23d9585a%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23a22b2e%22/%3E%3Cstop offset=%221%22 stop-color=%22%235c0f14%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22r%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%234d0b10%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e0767a%22/%3E%3C/linearGradient%3E%3Cfilter id=%22o%22 x=%22-20%25%22 y=%22-20%25%22 width=%22140%25%22 height=%22140%25%22%3E%3CfeGaussianBlur stdDeviation=%222.5%22/%3E%3C/filter%3E%3C/defs%3E%3Cpath d=%22M50 4C62 3 68 10 77 13C88 18 93 28 92 38C99 48 96 62 89 69C87 82 74 90 63 90C54 98 40 96 33 90C20 91 10 80 11 69C3 60 3 46 10 38C9 25 18 14 29 13C36 6 42 5 50 4Z%22 fill=%22%232a0404%22 fill-opacity=%22.45%22 filter=%22url%28%23o%29%22 transform=%22translate%281.5 3.5%29%22/%3E%3Cpath d=%22M50 4C62 3 68 10 77 13C88 18 93 28 92 38C99 48 96 62 89 69C87 82 74 90 63 90C54 98 40 96 33 90C20 91 10 80 11 69C3 60 3 46 10 38C9 25 18 14 29 13C36 6 42 5 50 4Z%22 fill=%22url%28%23c%29%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2231%22 fill=%22%238e2024%22 stroke=%22url%28%23r%29%22 stroke-width=%224%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2225.5%22 fill=%22none%22 stroke=%22%235c0f14%22 stroke-opacity=%22.6%22 stroke-width=%221%22 stroke-dasharray=%222 3%22/%3E%3Cpath fill=%22none%22 stroke=%22%23ffd0c8%22 stroke-opacity=%22.5%22 stroke-width=%223%22 stroke-linecap=%22round%22 d=%22M17 36Q22 20 38 13M80 72Q74 82 62 85%22/%3E%3Cellipse cx=%2227%22 cy=%2225%22 rx=%226%22 ry=%223%22 fill=%22%23ffe0da%22 fill-opacity=%22.35%22 transform=%22rotate%28-40 27 25%29%22/%3E%3C/svg%3E") center / contain no-repeat;
+    border-radius: 0; box-shadow: none;
+    color: #e9a9a2;
+    text-shadow: -1px -1px 0 #4d0b10, 1px 1px 1px #ffc4bb;
+  }
+  .enveloppe .sceau { width: 4.6rem; height: 4.6rem; left: calc(50% - 2.3rem); top: calc(56% - 2.8rem); font-size: 2rem; }
+  .tampon .sceau { width: 9rem; height: 9rem; left: -4.5rem; top: -4.5rem; }
+
+  .bougie { width: 12px; height: 46px; }
+  .bougie .cire { inset: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2292%22 viewBox=%220 0 24 92%22%3E%3Cdefs%3E%3ClinearGradient id=%22c%22 x1=%220%22 x2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23a98e62%22/%3E%3Cstop offset=%22.3%22 stop-color=%22%23fdf0cf%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23f1dcae%22/%3E%3Cstop offset=%221%22 stop-color=%22%238f744c%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22h%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffb24a%22 stop-opacity=%22.85%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23ffb24a%22 stop-opacity=%220%22/%3E%3Cstop offset=%221%22 stop-color=%22%233a1c05%22 stop-opacity=%22.45%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath id=%22p%22 fill=%22url%28%23c%29%22 d=%22M3 14Q5 9 9 12Q13 15 17 11Q21 9 21 15V88Q12 93 3 88Z%22/%3E%3Cpath fill=%22url%28%23h%29%22 d=%22M3 14Q5 9 9 12Q13 15 17 11Q21 9 21 15V88Q12 93 3 88Z%22/%3E%3Cellipse cx=%2212%22 cy=%2213%22 rx=%227%22 ry=%222.4%22 fill=%22%23e9b765%22/%3E%3Cpath fill=%22%23fff3d4%22 d=%22M3 13Q2 16 3 30Q3 36 5.5 36Q8 36 7.5 30L8 18Q10 16 10 13Q6 10 3 13Z%22/%3E%3Cpath fill=%22%23f7e2b4%22 d=%22M15 13Q16 16 16.5 22L16.5 52Q16.5 58 19 58Q21.8 58 21.3 51L21.5 15Q20 10 15 13Z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fffaf0%22 stroke-width=%221%22 stroke-opacity=%22.8%22 d=%22M4.5 18V32M18 24V52%22/%3E%3Cpath fill=%22none%22 stroke=%22%233b2412%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 d=%22M12 13Q11.4 9 12.6 5%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .bougie .meche { left: 1px; top: -10px; width: 10px; height: 17px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2234%22 viewBox=%220 0 20 34%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%22.5%22 cy=%22.7%22 r=%22.62%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf0%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23ffe08a%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23ff9a2e%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d8481a%22 stop-opacity=%22.15%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill=%22url%28%23g%29%22 d=%22M10.5 0C11 9 19 15 19 23.5C19 30 15 33 10 33S1 30 1 24C1 15 9 10 10.5 0Z%22/%3E%3Cellipse cx=%2210%22 cy=%2230%22 rx=%223.4%22 ry=%223%22 fill=%22%235a78d8%22 fill-opacity=%22.45%22/%3E%3C/svg%3E") center / contain no-repeat; z-index: 1; }
+  .bougie .halo { left: -24px; top: -27px; width: 60px; height: 60px; }
+  .flamme-streak .feu { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2292%22 viewBox=%220 0 60 92%22%3E%3Cdefs%3E%3CradialGradient id=%22a%22 cx=%22.5%22 cy=%22.75%22 r=%22.7%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff9a2e%22/%3E%3Cstop offset=%22.7%22 stop-color=%22%23d9481a%22/%3E%3Cstop offset=%221%22 stop-color=%22%238f1f12%22 stop-opacity=%22.7%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22b%22 cx=%22.5%22 cy=%22.8%22 r=%22.65%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe08a%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f58a1f%22 stop-opacity=%22.85%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22c%22 cx=%22.5%22 cy=%22.75%22 r=%22.55%22%3E%3Cstop offset=%220%22 stop-color=%22%23fffdf0%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffd768%22 stop-opacity=%22.7%22/%3E%3C/radialGradient%3E%3Cfilter id=%22f%22%3E%3CfeGaussianBlur stdDeviation=%22.8%22/%3E%3C/filter%3E%3C/defs%3E%3Cg filter=%22url%28%23f%29%22%3E%3Cpath fill=%22url%28%23a%29%22 d=%22M33 1C36 20 58 34 58 60c0 19-12 31-28 31S2 79 2 61c0-14 8-22 14-30 1 9 4 13 8 14C19 29 28 14 33 1Z%22/%3E%3Cpath fill=%22url%28%23b%29%22 d=%22M31 24c3 15 19 24 19 40 0 15-9 24-20 24S10 79 10 66c0-11 7-16 11-23 1 7 4 10 7 11-3-12 0-21 3-30Z%22/%3E%3Cpath fill=%22url%28%23c%29%22 d=%22M30 50c2 9 11 15 11 24 0 8-5 13-11 13s-11-5-11-12c0-9 8-14 11-25Z%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+  /* ---------- Pierre et nuit ---------- */
+  .salle::after {
+    content: ""; position: absolute; inset: 0; opacity: .2;
+    background:
+      repeating-linear-gradient(#0000 0 37px, rgb(0 0 0 / .65) 37px 39px, rgb(190 200 255 / .2) 39px 40px),
+      url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Cfilter id=%22f%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.035%22 numOctaves=%225%22 seed=%225%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 0.62 0 0 0 0 0.66 0 0 0 0 0.85 1.3 0 0 0 -0.6%22/%3E%3C/filter%3E%3Crect width=%22260%22 height=%22260%22 filter=%22url%28%23f%29%22/%3E%3C/svg%3E");
+  }
+  .decor::after { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .35; }
+}
