@@ -1,0 +1,164 @@
+:root {
+  --kraft: #c49a6c;
+  --encre: #3b2a1c;
+  --papier: #fbf7ee;
+  --rouge: #a8432f;
+  --main: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(3rem, env(safe-area-inset-bottom));
+  color: var(--encre);
+  font-family: system-ui, sans-serif;
+  /* Papier kraft : un grain dessiné en SVG, posé sur la couleur de fond */
+  background: var(--kraft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+main { max-width: 30rem; margin: 0 auto; }
+
+h1, h2 { font-family: var(--main); text-align: center; line-height: 1; }
+h1 { font-size: 3rem; margin: .5rem 0 .25rem; }
+h2 { font-size: 2rem; margin: 2.5rem 0 1.25rem; }
+.devise { font-family: var(--main); font-size: 1.4rem; text-align: center; margin: 0 0 2rem; }
+
+/* Un morceau de papier collé avec du scotch */
+.feuille {
+  position: relative;
+  background: var(--papier);
+  padding: 1.75rem 1rem 1.25rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 6px 14px rgb(60 35 10 / .3);
+}
+.feuille::before, .polaroid::before {
+  content: "";
+  position: absolute;
+  top: -.7rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.5rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgb(240 225 170 / .75);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12);
+}
+
+.semaine { transform: rotate(-.6deg); }
+.semaine h2 { margin: 0 0 .25rem; }
+.dates { text-align: center; margin: 0 0 1rem; }
+
+.jours {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: .25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.jours li { padding: .4rem 0; border: 1px dashed #b9a58a; border-radius: .4rem; }
+.jours small { display: block; font-size: .7rem; text-transform: uppercase; }
+.jours b { font-family: var(--main); font-size: 1.5rem; }
+.jours .aujourdhui { background: var(--rouge); border: 1px solid var(--rouge); color: #fff; }
+
+label { display: block; font-family: var(--main); font-size: 1.5rem; margin: 1rem 0 .25rem; }
+label:first-of-type { margin-top: 0; }
+
+input, select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 .25rem;
+  border: 0;
+  border-bottom: 1px solid #c9b99d;
+  border-radius: 0;
+  background: transparent;
+  color: var(--encre);
+  font: 1rem system-ui, sans-serif;
+}
+
+textarea {
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+  border: 0;
+  padding: 0 .25rem;
+  color: var(--encre);
+  font-family: var(--main);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  /* Lignes de cahier */
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #c9b99d calc(2rem - 1px) 2rem);
+  background-attachment: local;
+}
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1rem;
+  border: 0;
+  border-radius: .4rem;
+  background: var(--encre);
+  color: var(--papier);
+  font-family: var(--main);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
+
+.message { min-height: 1.4em; margin: .75rem 0 0; text-align: center; }
+
+button:disabled { opacity: .6; cursor: wait; }
+
+/* Boutons discrets, présentés comme des liens */
+.lien {
+  display: inline-block;
+  width: auto;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 .5rem;
+  background: none;
+  color: var(--encre);
+  font: .9rem system-ui, sans-serif;
+  text-decoration: underline;
+}
+.centre { text-align: center; }
+[hidden] { display: none !important; }
+
+.mur {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.polaroid {
+  position: relative;
+  background: #fff;
+  padding: .6rem .6rem .5rem;
+  box-shadow: 0 5px 12px rgb(60 35 10 / .3);
+  transform: rotate(-2deg);
+}
+.polaroid:nth-child(even) { transform: rotate(2.5deg); }
+.polaroid p { margin: 0; overflow-wrap: anywhere; }
+.photo {
+  aspect-ratio: 1;
+  display: grid;
+  align-items: safe center;
+  overflow: auto;
+  padding: .5rem;
+  background: #e9dfca;
+  text-align: center;
+  white-space: pre-wrap;
+  font-family: var(--main);
+  font-size: 1.35rem;
+}
+.polaroid .titre { font-family: var(--main); font-size: 1.35rem; font-weight: 700; text-align: center; padding-top: .4rem; }
+.polaroid .legende { font-size: .8rem; text-align: center; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; }
+
+.vide { text-align: center; font-family: var(--main); font-size: 1.4rem; }

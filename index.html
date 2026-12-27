@@ -8,140 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
-  <style>
-    :root {
-      --kraft: #c49a6c;
-      --encre: #3b2a1c;
-      --papier: #fbf7ee;
-      --rouge: #a8432f;
-      --main: "Caveat", "Bradley Hand", "Segoe Print", cursive;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(3rem, env(safe-area-inset-bottom));
-      color: var(--encre);
-      font-family: system-ui, sans-serif;
-      /* Papier kraft : un grain dessiné en SVG, posé sur la couleur de fond */
-      background: var(--kraft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
-    }
-
-    main { max-width: 30rem; margin: 0 auto; }
-
-    h1, h2 { font-family: var(--main); text-align: center; line-height: 1; }
-    h1 { font-size: 3rem; margin: .5rem 0 .25rem; }
-    h2 { font-size: 2rem; margin: 2.5rem 0 1.25rem; }
-    .devise { font-family: var(--main); font-size: 1.4rem; text-align: center; margin: 0 0 2rem; }
-
-    /* Un morceau de papier collé avec du scotch */
-    .feuille {
-      position: relative;
-      background: var(--papier);
-      padding: 1.75rem 1rem 1.25rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 6px 14px rgb(60 35 10 / .3);
-    }
-    .feuille::before, .polaroid::before {
-      content: "";
-      position: absolute;
-      top: -.7rem;
-      left: 50%;
-      width: 6rem;
-      height: 1.5rem;
-      transform: translateX(-50%) rotate(-3deg);
-      background: rgb(240 225 170 / .75);
-      box-shadow: 0 1px 2px rgb(0 0 0 / .12);
-    }
-
-    .semaine { transform: rotate(-.6deg); }
-    .semaine h2 { margin: 0 0 .25rem; }
-    .dates { text-align: center; margin: 0 0 1rem; }
-
-    .jours {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: .25rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      text-align: center;
-    }
-    .jours li { padding: .4rem 0; border: 1px dashed #b9a58a; border-radius: .4rem; }
-    .jours small { display: block; font-size: .7rem; text-transform: uppercase; }
-    .jours b { font-family: var(--main); font-size: 1.5rem; }
-    .jours .aujourdhui { background: var(--rouge); border: 1px solid var(--rouge); color: #fff; }
-
-    label { display: block; font-family: var(--main); font-size: 1.7rem; margin-bottom: .5rem; }
-
-    textarea {
-      width: 100%;
-      min-height: 7.5rem;
-      resize: vertical;
-      border: 0;
-      padding: 0 .25rem;
-      color: var(--encre);
-      font-family: var(--main);
-      font-size: 1.5rem;
-      line-height: 2rem;
-      /* Lignes de cahier */
-      background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #c9b99d calc(2rem - 1px) 2rem);
-      background-attachment: local;
-    }
-
-    button {
-      display: block;
-      width: 100%;
-      min-height: 3rem;
-      margin-top: 1rem;
-      border: 0;
-      border-radius: .4rem;
-      background: var(--encre);
-      color: var(--papier);
-      font-family: var(--main);
-      font-size: 1.6rem;
-      cursor: pointer;
-    }
-
-    textarea:focus-visible, button:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
-
-    #message { min-height: 1.4em; margin: .75rem 0 0; text-align: center; }
-
-    .mur {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.75rem 1rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .polaroid {
-      position: relative;
-      background: #fff;
-      padding: .6rem .6rem .5rem;
-      box-shadow: 0 5px 12px rgb(60 35 10 / .3);
-      transform: rotate(-2deg);
-    }
-    .polaroid:nth-child(even) { transform: rotate(2.5deg); }
-    .polaroid p { margin: 0; overflow-wrap: anywhere; }
-    .photo {
-      aspect-ratio: 1;
-      display: grid;
-      align-items: safe center;
-      overflow: auto;
-      padding: .5rem;
-      background: #e9dfca;
-      text-align: center;
-      white-space: pre-wrap;
-      font-family: var(--main);
-      font-size: 1.35rem;
-    }
-    .legende { font-family: var(--main); font-size: 1.15rem; text-align: center; padding-top: .4rem; }
-
-    .vide { text-align: center; font-family: var(--main); font-size: 1.4rem; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
@@ -154,154 +21,38 @@
       <ol class="jours" id="jours"></ol>
     </section>
 
-    <form class="feuille" id="formulaire">
-      <label for="creation">Cette semaine, j'ai créé…</label>
-      <textarea id="creation" placeholder="un dessin, une recette, une chanson…"></textarea>
-      <button type="submit">Coller dans mon carnet</button>
-      <p id="message" role="status"></p>
+    <form class="feuille" id="connexion" hidden>
+      <label for="email">Ton adresse e-mail</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <button type="submit">Recevoir mon lien magique</button>
+      <p class="message" id="message-connexion" role="status"></p>
     </form>
 
-    <h2>Mon mur</h2>
-    <ul class="mur" id="mur"></ul>
-    <p class="vide" id="vide">Ton premier polaroïd apparaîtra ici.</p>
+    <div id="atelier" hidden>
+      <form class="feuille" id="formulaire">
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+        <label for="titre">Titre</label>
+        <input id="titre" type="text" maxlength="120" required placeholder="Ma première linogravure">
+        <label for="type">Type</label>
+        <select id="type" required></select>
+        <label for="note">Note</label>
+        <textarea id="note" maxlength="2000" placeholder="Ce que j'ai aimé, appris…"></textarea>
+        <button type="submit" id="enregistrer">Coller dans mon carnet</button>
+        <div class="centre"><button type="button" class="lien" id="annuler" hidden>Annuler la modification</button></div>
+        <p class="message" id="message" role="status"></p>
+      </form>
+
+      <h2>Mon mur</h2>
+      <ul class="mur" id="mur"></ul>
+      <p class="vide" id="vide" hidden>Ton premier polaroïd apparaîtra ici.</p>
+      <p class="centre"><button type="button" class="lien" id="deconnexion">Se déconnecter</button></p>
+    </div>
   </main>
 
-  <script>
-    const CLE = "atelier-creations";
-    const champ = document.getElementById("creation");
-    const message = document.getElementById("message");
-    let lundi;                 // lundi de la semaine affichée
-    let jourAffiche;
-    let modifie = false;       // texte tapé mais pas encore enregistré
-
-    // Le lundi de la semaine qui contient cette date (à midi, pour éviter les pièges de l'heure d'été)
-    function lundiDe(date) {
-      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
-      d.setDate(d.getDate() - (d.getDay() + 6) % 7);
-      return d;
-    }
-
-    function plusJours(date, n) {
-      const d = new Date(date);
-      d.setDate(d.getDate() + n);
-      return d;
-    }
-
-    // Identifiant d'une semaine : la date de son lundi, ex. "2026-12-21"
-    function cleSemaine(d) {
-      return [d.getFullYear(), d.getMonth() + 1, d.getDate()]
-        .map(n => String(n).padStart(2, "0")).join("-");
-    }
-
-    // Numéro de semaine officiel (norme ISO) : c'est le jeudi qui décide de l'année
-    function numeroSemaine(d) {
-      const jeudi = plusJours(d, 3);
-      const premierJanvier = new Date(jeudi.getFullYear(), 0, 1, 12);
-      return Math.floor(Math.round((jeudi - premierJanvier) / 864e5) / 7) + 1;
-    }
-
-    const format = (d, options) => d.toLocaleDateString("fr-FR", options);
-
-    function lireCreations() {
-      try {
-        return JSON.parse(localStorage.getItem(CLE)) || {};
-      } catch {
-        return {};
-      }
-    }
-
-    function afficherSemaine() {
-      const aujourdhui = new Date();
-      jourAffiche = aujourdhui.toDateString();
-      lundi = lundiDe(aujourdhui);
-      const dimanche = plusJours(lundi, 6);
-
-      document.getElementById("numero").textContent = "Semaine " + numeroSemaine(lundi);
-      document.getElementById("dates").textContent =
-        "du lundi " + format(lundi, { day: "numeric", month: "long" }) +
-        " au dimanche " + format(dimanche, { day: "numeric", month: "long", year: "numeric" });
-
-      const liste = document.getElementById("jours");
-      liste.replaceChildren();
-      for (let i = 0; i < 7; i++) {
-        const jour = plusJours(lundi, i);
-        const li = document.createElement("li");
-        const nom = document.createElement("small");
-        const numero = document.createElement("b");
-        nom.textContent = format(jour, { weekday: "short" }).replace(".", "");
-        numero.textContent = jour.getDate();
-        li.append(nom, numero);
-        if (jour.toDateString() === jourAffiche) {
-          li.className = "aujourdhui";
-          li.setAttribute("aria-current", "date");
-        }
-        liste.append(li);
-      }
-
-      champ.value = lireCreations()[cleSemaine(lundi)] || "";
-    }
-
-    function afficherMur() {
-      const creations = lireCreations();
-      const mur = document.getElementById("mur");
-      mur.replaceChildren();
-      // De la plus récente à la plus ancienne
-      for (const cle of Object.keys(creations).sort().reverse()) {
-        const [a, m, j] = cle.split("-").map(Number);
-        const debut = new Date(a, m - 1, j, 12);
-        const li = document.createElement("li");
-        const photo = document.createElement("p");
-        const legende = document.createElement("p");
-        li.className = "polaroid";
-        photo.className = "photo";
-        photo.textContent = creations[cle];
-        legende.className = "legende";
-        legende.textContent = "sem. " + numeroSemaine(debut) + " · " +
-          format(debut, { day: "numeric", month: "short", year: "numeric" });
-        li.append(photo, legende);
-        mur.append(li);
-      }
-      document.getElementById("vide").hidden = mur.children.length > 0;
-    }
-
-    champ.addEventListener("input", () => {
-      modifie = true;
-      message.textContent = "";
-    });
-
-    document.getElementById("formulaire").addEventListener("submit", event => {
-      event.preventDefault();
-      const creations = lireCreations();
-      const cle = cleSemaine(lundi);
-      const texte = champ.value.trim();
-      if (!texte && !creations[cle]) {
-        message.textContent = "Écris d'abord quelques mots.";
-        return;
-      }
-      if (texte) creations[cle] = texte;
-      else delete creations[cle];    // champ vidé = note retirée
-
-      try {
-        localStorage.setItem(CLE, JSON.stringify(creations));
-      } catch {
-        message.textContent = "Impossible d'enregistrer : ce navigateur bloque la mémoire.";
-        return;
-      }
-      modifie = false;
-      message.textContent = texte ? "C'est collé !" : "Note retirée.";
-      afficherMur();
-    });
-
-    // Si la page reste ouverte d'un jour à l'autre, on la met à jour au retour
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !modifie && new Date().toDateString() !== jourAffiche) {
-        message.textContent = "";
-        afficherSemaine();
-      }
-    });
-
-    afficherSemaine();
-    afficherMur();
-  </script>
+  <script src="vendor/supabase-2.121.0.js"></script>
+  <script src="config.js"></script>
+  <script src="donnees.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
