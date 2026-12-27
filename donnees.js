@@ -6,6 +6,27 @@ const erreurDeLien = new URLSearchParams(location.hash.slice(1)).get("error_desc
 
 const client = supabase.createClient(CONFIG.url, CONFIG.cle);
 
+// Les liens vers les photos privées sont temporaires. On les garde en mémoire pour
+// les réutiliser : le navigateur ne retélécharge alors pas les mêmes images.
+const LIENS = "atelier-liens-photos";
+const DUREE = 7 * 24 * 3600;   // secondes
+
+function liensGardes() {
+  try {
+    return JSON.parse(localStorage.getItem(LIENS)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function garderLiens(liens) {
+  try {
+    localStorage.setItem(LIENS, JSON.stringify(liens));
+  } catch {
+    // mémoire bloquée : les photos seront simplement retéléchargées
+  }
+}
+
 const donnees = {
   erreurDeLien,
 
@@ -29,12 +50,13 @@ const donnees = {
   async seDeconnecter() {
     const { error } = await client.auth.signOut({ scope: "local" });
     if (error) throw error;
+    garderLiens({});
   },
 
   async lister() {
     const { data, error } = await client
       .from("creations")
-      .select("id, date, titre, type, note")
+      .select("id, date, titre, type, note, photo")
       .order("date", { ascending: false })
       .order("created_at", { ascending: false });
     if (error) throw error;
@@ -47,6 +69,36 @@ const donnees = {
     const requete = id ? table.update(creation).eq("id", id) : table.insert(creation);
     const { error } = await requete.select("id").single();
     if (error) throw error;
+  },
+
+  // Envoie une photo dans le dossier de l'utilisateur et renvoie son chemin
+  async envoyerPhoto(fichier, idUtilisateur) {
+    const chemin = idUtilisateur + "/" + crypto.randomUUID() + ".jpg";
+    const { error } = await client.storage.from("photos")
+      .upload(chemin, fichier, { contentType: "image/jpeg", cacheControl: "31536000" });
+    if (error) throw error;
+    return chemin;
+  },
+
+  async supprimerPhoto(chemin) {
+    const { error } = await client.storage.from("photos").remove([chemin]);
+    if (error) throw error;
+  },
+
+  // Renvoie { chemin: lien } pour afficher les photos
+  async liensPhotos(chemins) {
+    const gardes = liensGardes();
+    const bientot = Date.now() + 3600 * 1000;
+    const manquants = chemins.filter(c => !(gardes[c]?.expire > bientot));
+    if (manquants.length) {
+      const { data, error } = await client.storage.from("photos").createSignedUrls(manquants, DUREE);
+      if (error) throw error;
+      for (const lien of data) {
+        if (lien.signedUrl) gardes[lien.path] = { url: lien.signedUrl, expire: Date.now() + DUREE * 1000 };
+      }
+    }
+    garderLiens(Object.fromEntries(Object.entries(gardes).filter(([, lien]) => lien.expire > Date.now())));
+    return Object.fromEntries(chemins.filter(c => gardes[c]).map(c => [c, gardes[c].url]));
   },
 
   async supprimer(id) {

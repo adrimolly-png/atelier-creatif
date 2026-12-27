@@ -36,6 +36,10 @@
         <input id="titre" type="text" maxlength="120" required placeholder="Ma première linogravure">
         <label for="type">Type</label>
         <select id="type" required></select>
+        <label for="photo">Photo</label>
+        <input id="photo" type="file" accept="image/*">
+        <img class="apercu" id="apercu" alt="Aperçu de la photo" hidden>
+        <div class="centre"><button type="button" class="lien" id="sans-photo" hidden>Retirer la photo</button></div>
         <label for="note">Note</label>
         <textarea id="note" maxlength="2000" placeholder="Ce que j'ai aimé, appris…"></textarea>
         <button type="submit" id="enregistrer">Coller dans mon carnet</button>
@@ -53,6 +57,7 @@
   <script src="vendor/supabase-2.121.0.js"></script>
   <script src="config.js"></script>
   <script src="donnees.js"></script>
+  <script src="photos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

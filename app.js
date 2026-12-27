@@ -7,7 +7,9 @@ const $ = id => document.getElementById(id);
 let lundi;            // lundi de la semaine en cours
 let jourAffiche;
 let utilisateur = null;
-let enModification = null;   // id de la création en cours de modification
+let enModification = null;   // la création en cours de modification
+let photoChoisie = null;     // promesse de la nouvelle photo réduite
+let photoRetiree = false;
 
 // ---------- Dates ----------
 
@@ -80,7 +82,7 @@ function afficherSemaine() {
   }
 }
 
-function polaroid(creation) {
+function polaroid(creation, lien) {
   const li = element("li", "polaroid");
   const jour = enDate(creation.date);
   const modifier = element("button", "lien", "Modifier");
@@ -92,13 +94,26 @@ function polaroid(creation) {
   const actions = element("div", "actions");
   actions.append(modifier, retirer);
 
+  let cadre;
+  if (lien) {
+    const image = element("img");
+    image.src = lien;
+    image.alt = creation.titre;
+    image.loading = "lazy";
+    cadre = element("p", "photo image");
+    cadre.append(image);
+  } else {
+    cadre = element("p", "photo", creation.note || creation.type);
+  }
+
   li.append(
-    element("p", "photo", creation.note || creation.type),
+    cadre,
     element("p", "titre", creation.titre),
     element("p", "legende", creation.type + " · sem. " + numeroSemaine(jour) + " · " +
       format(jour, { day: "numeric", month: "short", year: "numeric" })),
     actions,
   );
+  if (lien && creation.note) li.insertBefore(element("p", "note", creation.note), actions);
   return li;
 }
 
@@ -106,8 +121,14 @@ async function afficherMur() {
   const pour = utilisateur.id;
   try {
     const creations = await donnees.lister();
+    let liens = {};
+    try {
+      liens = await donnees.liensPhotos(creations.map(c => c.photo).filter(Boolean));
+    } catch (erreur) {
+      console.error(erreur);   // le mur s'affiche quand même, sans les photos
+    }
     if (utilisateur?.id !== pour) return;   // déconnexion entre-temps
-    $("mur").replaceChildren(...creations.map(polaroid));
+    $("mur").replaceChildren(...creations.map(c => polaroid(c, liens[c.photo])));
     $("vide").hidden = creations.length > 0;
   } catch (erreur) {
     console.error(erreur);
@@ -117,7 +138,46 @@ async function afficherMur() {
 
 // ---------- Formulaire ----------
 
+function montrerApercu(source) {
+  const apercu = $("apercu");
+  if (apercu.src.startsWith("blob:")) URL.revokeObjectURL(apercu.src);
+  if (source) apercu.src = source;
+  else apercu.removeAttribute("src");
+  apercu.hidden = !source;
+  $("sans-photo").hidden = !source;
+}
+
+$("photo").addEventListener("change", async () => {
+  const fichier = $("photo").files[0];
+  if (!fichier) return;
+  const preparation = reduirePhoto(fichier);
+  photoChoisie = preparation;
+  photoRetiree = false;
+  $("message").textContent = "";
+  try {
+    const reduite = await preparation;
+    if (photoChoisie === preparation) montrerApercu(URL.createObjectURL(reduite));
+  } catch (erreur) {
+    console.error(erreur);
+    if (photoChoisie !== preparation) return;
+    photoChoisie = null;
+    $("photo").value = "";
+    montrerApercu(null);
+    $("message").textContent = "Cette image ne peut pas être lue. Essaie une autre photo.";
+  }
+});
+
+$("sans-photo").addEventListener("click", () => {
+  photoChoisie = null;
+  photoRetiree = true;
+  $("photo").value = "";
+  montrerApercu(null);
+});
+
 function viderFormulaire() {
+  photoChoisie = null;
+  photoRetiree = false;
+  montrerApercu(null);
   enModification = null;
   $("formulaire").reset();
   $("date").value = enTexte(new Date());
@@ -126,7 +186,14 @@ function viderFormulaire() {
 }
 
 function commencerModification(creation) {
-  enModification = creation.id;
+  viderFormulaire();
+  enModification = creation;
+  // Affiche la photo actuelle, si la création en a une
+  if (creation.photo) {
+    donnees.liensPhotos([creation.photo]).then(liens => {
+      if (enModification === creation && !photoChoisie && !photoRetiree) montrerApercu(liens[creation.photo]);
+    }).catch(console.error);
+  }
   for (const nom of ["date", "titre", "note"]) $(nom).value = creation[nom];
   // Un type ajouté directement dans la base reste sélectionnable
   if (!TYPES.includes(creation.type)) $("type").add(new Option(creation.type));
@@ -142,7 +209,8 @@ async function retirerCreation(creation, bouton) {
   bouton.disabled = true;
   try {
     await donnees.supprimer(creation.id);
-    if (enModification === creation.id) viderFormulaire();
+    if (creation.photo) await donnees.supprimerPhoto(creation.photo).catch(console.error);
+    if (enModification?.id === creation.id) viderFormulaire();
     $("message").textContent = "Création retirée.";
     await afficherMur();
   } catch (erreur) {
@@ -166,15 +234,30 @@ $("formulaire").addEventListener("submit", async event => {
   }
   $("enregistrer").disabled = true;   // évite un double envoi
   $("message").textContent = "Enregistrement…";
+  const ancienne = enModification;
+  let envoyee = null;
   try {
-    await donnees.enregistrer(creation, enModification);
+    if (photoChoisie) {
+      envoyee = await donnees.envoyerPhoto(await photoChoisie, utilisateur.id);
+      creation.photo = envoyee;
+    } else if (photoRetiree) {
+      creation.photo = null;
+    }
+    await donnees.enregistrer(creation, ancienne?.id);
+    // L'ancienne photo n'est effacée qu'une fois la nouvelle bien enregistrée
+    if (ancienne?.photo && "photo" in creation) {
+      await donnees.supprimerPhoto(ancienne.photo).catch(console.error);
+    }
     viderFormulaire();
     $("message").textContent = "C'est collé !";
     await afficherMur();
   } catch (erreur) {
     console.error(erreur);
+    // Si la base a refusé, la photo envoyée ne sert à rien. En cas de coupure réseau,
+    // on la garde : la création a peut-être été enregistrée.
+    if (envoyee && erreur.code) await donnees.supprimerPhoto(envoyee).catch(console.error);
     // Le formulaire reste rempli : rien n'est perdu
-    $("message").textContent = "L'enregistrement a échoué. Ton texte est toujours là, réessaie.";
+    $("message").textContent = "L'enregistrement a échoué. Ta saisie est toujours là, réessaie.";
   }
   $("enregistrer").disabled = false;
 });
