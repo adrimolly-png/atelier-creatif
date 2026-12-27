@@ -1,0 +1,117 @@
+// « Coin du feu » : décor, enveloppes, sceau et flamme du streak.
+(() => {
+  const theme = THEMES["coin-du-feu"];
+  theme.textes = {
+    enregistrer: "Sceller dans mon carnet",
+    valide: "C'est scellé !",
+    vide: "Ta première enveloppe t'attend ici.",
+  };
+
+  const el = (classe, texte) => {
+    const e = document.createElement("span");
+    e.className = classe;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  };
+
+  // [gauche %, haut %, profondeur 1 (loin) à 3 (près)]
+  const BOUGIES = [
+    [6, 5, 3], [88, 3, 3], [24, 1, 1], [71, 1.5, 2], [39, 3, 1], [58, 2, 1],
+    [95, 22, 1], [2, 30, 2], [93, 48, 2], [4, 62, 1], [97, 72, 1], [14, 0, 2],
+  ];
+
+  function decor() {
+    const fond = document.createElement("div");
+    fond.className = "decor";
+    fond.setAttribute("aria-hidden", "true");
+    fond.append(el("etoiles"), el("salle"));
+    BOUGIES.forEach(([x, y, p], i) => {
+      const bougie = el("bougie p" + p);
+      bougie.style.left = x + "%";
+      bougie.style.top = y + "%";
+      // Décalages différents pour que rien ne bouge à l'unisson
+      bougie.style.setProperty("--retard", -(i * 1.37) % 7 + "s");
+      bougie.append(el("halo"), el("meche"), el("cire"));
+      fond.append(bougie);
+    });
+    fond.append(el("lueur"));
+    document.body.prepend(fond);
+  }
+
+  // ---------- Les créations deviennent des enveloppes ----------
+
+  function brancher() {
+    const ouvertes = new Set();   // restent ouvertes quand le mur est redessiné
+
+    document.addEventListener("atelier:carte", ({ detail: { li, creation } }) => {
+      const lettre = document.createElement("div");
+      lettre.className = "lettre";
+      lettre.append(...li.childNodes);
+
+      const enveloppe = document.createElement("button");
+      enveloppe.type = "button";
+      enveloppe.className = "enveloppe";
+      const date = new Date(creation.date + "T12:00:00")
+        .toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      enveloppe.append(el("rabat"), el("sceau", "A"), el("adresse", creation.titre), el("cachet", date));
+
+      const regler = ouverte => {
+        li.classList.toggle("ouverte", ouverte);
+        lettre.hidden = !ouverte;
+        enveloppe.setAttribute("aria-expanded", ouverte);
+      };
+      regler(ouvertes.has(creation.id));
+      enveloppe.addEventListener("click", () => {
+        const ouvrir = !ouvertes.has(creation.id);
+        ouvrir ? ouvertes.add(creation.id) : ouvertes.delete(creation.id);
+        regler(ouvrir);
+      });
+
+      li.classList.add("pli");
+      li.append(enveloppe, lettre);
+    });
+
+    // ---------- Un sceau se pose à la validation ----------
+
+    document.addEventListener("atelier:valide", () => {
+      if (moinsAnimer.matches) return;
+      const scene = el("tampon");
+      scene.setAttribute("aria-hidden", "true");
+      scene.append(el("sceau", "A"));
+      for (let i = 0; i < 12; i++) {
+        const etincelle = el("etincelle");
+        const angle = (i / 12) * 2 * Math.PI;
+        const distance = 75 + (i % 3) * 22;
+        etincelle.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        etincelle.style.setProperty("--y", Math.sin(angle) * distance + "px");
+        scene.append(etincelle);
+      }
+      document.body.append(scene);
+      setTimeout(() => scene.remove(), 1700);
+    });
+
+    // ---------- La flamme du streak grandit ----------
+
+    document.addEventListener("atelier:streak", ({ detail: { streak } }) => {
+      const flamme = document.querySelector(".flamme-streak");
+      if (!flamme) return;
+      // de la braise (0 semaine) à la grande flamme (30 semaines et plus)
+      const force = streak === 0 ? 0.35 : 0.55 + Math.min(streak, 30) / 30 * 0.75;
+      requestAnimationFrame(() => flamme.style.setProperty("--force", force));
+    });
+  }
+
+  // Appelé seulement quand ce thème est actif
+  theme.demarrer = () => {
+    brancher();
+    decor();
+    const flamme = el("flamme-streak");
+    flamme.setAttribute("aria-hidden", "true");
+    flamme.append(el("feu"));
+    document.querySelector(".compteur")?.before(flamme);
+    const vide = document.getElementById("vide");
+    if (vide) vide.textContent = theme.textes.vide;
+    const envoyer = document.getElementById("enregistrer");
+    if (envoyer) envoyer.textContent = theme.textes.enregistrer;
+  };
+})();

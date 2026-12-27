@@ -1,0 +1,71 @@
+/* Mise en page commune à tous les thèmes. Couleurs, typos et décor sont dans themes/. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(3rem, env(safe-area-inset-bottom)); }
+main { max-width: 30rem; margin: 0 auto; }
+h1, h2 { text-align: center; }
+h1 { margin: .5rem 0 .25rem; }
+h2 { margin: 2.5rem 0 1.25rem; }
+.devise { text-align: center; margin: 0 0 2rem; }
+.feuille { position: relative; padding: 1.75rem 1rem 1.25rem; margin-bottom: 2rem; }
+.feuille::before, .polaroid::before { content: ""; position: absolute; top: -.7rem; left: 50%; width: 6rem; height: 1.5rem; }
+.semaine h2 { margin: 0 0 .25rem; }
+.dates { text-align: center; margin: 0 0 1rem; }
+.jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; list-style: none; margin: 0; padding: 0; text-align: center; }
+.jours li { padding: .4rem 0; }
+.jours small { display: block; }
+label { display: block; margin: 1rem 0 .25rem; }
+label:first-of-type { margin-top: 0; }
+input, select { width: 100%; min-height: 2.75rem; padding: 0 .25rem; }
+textarea { width: 100%; min-height: 6rem; resize: vertical; padding: 0 .25rem; }
+button { display: block; width: 100%; min-height: 3rem; margin-top: 1rem; cursor: pointer; }
+.message { min-height: 1.4em; margin: .75rem 0 0; text-align: center; }
+button:disabled { cursor: wait; }
+.lien { display: inline-block; width: auto; min-height: 2.75rem; margin: 0; padding: 0 .5rem; }
+.centre { text-align: center; }
+input[type="file"] { padding: .6rem 0; }
+.apercu { display: block; max-width: 100%; max-height: 14rem; margin: .75rem auto 0; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+[hidden] { display: none !important; }
+.mur { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1rem; list-style: none; margin: 0; padding: 0; }
+.polaroid { position: relative; padding: .6rem .6rem .5rem; }
+.polaroid p { margin: 0; overflow-wrap: anywhere; }
+.photo { aspect-ratio: 1; display: grid; align-items: safe center; overflow: auto; padding: .5rem; text-align: center; white-space: pre-wrap; }
+.polaroid .titre { text-align: center; padding-top: .4rem; }
+.polaroid .legende { text-align: center; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; }
+.vide { text-align: center; }
+.photo.image { padding: 0; overflow: hidden; grid-template: 100% / 100%; }
+.polaroid .note { margin-top: .25rem; text-align: center; white-space: pre-wrap; }
+.suivi { margin-top: 1rem; text-align: center; }
+.suivi p { margin: 0; }
+.onglets { display: flex; gap: .5rem; margin-bottom: 2rem; }
+.onglets button { margin: 0; }
+.annees { display: flex; align-items: center; justify-content: space-between; }
+.annees h2 { margin: 0; }
+.annees button:disabled { cursor: default; }
+.legende-planning { text-align: center; }
+.mois h3 { margin: 1rem 0 .4rem; }
+.semaines { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; list-style: none; margin: 0; padding: 0; text-align: center; }
+.case { padding: .3rem 0; }
+.case small { display: block; }
+.case b { display: block; min-height: 1.5rem; }
+.onglets a { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 3rem; text-align: center; }
+.resultats, .liste { list-style: none; margin: 0; padding: 0; }
+.resultats button { display: flex; align-items: center; gap: .6rem; margin: .4rem 0; padding: .4rem; text-align: left; }
+.resultats img { width: 3rem; height: 3rem; object-fit: contain; flex: none; }
+.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1rem; }
+.filtres button { width: auto; min-height: 2.75rem; margin: 0; padding: 0 1rem; }
+.fiche { display: flex; gap: .75rem; margin-bottom: 1rem; padding: .75rem; }
+.fiche > img { width: 5.5rem; height: 8rem; object-fit: contain; object-position: top; flex: none; }
+.infos { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.infos p { margin: 0 0 .2rem; }
+.infos .statut { width: auto; min-height: 2.5rem; margin: .25rem 0; padding: 0 .9rem; }
+.infos .actions { justify-content: flex-start; align-items: center; gap: .25rem; }
+.infos .actions a.lien { display: inline-flex; align-items: center; padding: 0 .5rem; }
+.spotify { padding: .5rem .8rem; }
+.credits { margin-top: 2rem; text-align: center; }
+
+/* Choix du thème, en bas de page */
+.choix-theme { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 2rem; }
+.choix-theme label { margin: 0; }
+.choix-theme select { width: auto; }

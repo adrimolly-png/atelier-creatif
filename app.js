@@ -80,6 +80,8 @@ function polaroid(creation, lien) {
     actions,
   );
   if (lien && creation.note) li.insertBefore(element("p", "note", creation.note), actions);
+  // Le thème peut présenter la carte autrement
+  document.dispatchEvent(new CustomEvent("atelier:carte", { detail: { li, creation } }));
   return li;
 }
 
@@ -131,6 +133,7 @@ function afficherSuivi() {
       (jokerDisponible ? "disponible" : "utilisé");
 
   afficherPlanning(etats);
+  document.dispatchEvent(new CustomEvent("atelier:streak", { detail: { streak } }));
 }
 
 // Les semaines d'une année, rangées par mois (celui du jeudi, comme pour le joker)
@@ -234,7 +237,7 @@ function viderFormulaire() {
   enModification = null;
   $("formulaire").reset();
   $("date").value = enTexte(new Date());
-  $("enregistrer").textContent = "Coller dans mon carnet";
+  $("enregistrer").textContent = texteTheme("enregistrer", "Coller dans mon carnet");
   $("annuler").hidden = true;
 }
 
@@ -255,7 +258,7 @@ function commencerModification(creation) {
   $("enregistrer").textContent = "Enregistrer les changements";
   $("annuler").hidden = false;
   $("message").textContent = "";
-  $("formulaire").scrollIntoView({ behavior: "smooth" });
+  $("formulaire").scrollIntoView({ behavior: moinsAnimer.matches ? "auto" : "smooth" });
 }
 
 async function retirerCreation(creation, bouton) {
@@ -303,7 +306,8 @@ $("formulaire").addEventListener("submit", async event => {
       await donnees.supprimerPhoto(ancienne.photo).catch(console.error);
     }
     viderFormulaire();
-    $("message").textContent = "C'est collé !";
+    $("message").textContent = texteTheme("valide", "C'est collé !");
+    document.dispatchEvent(new CustomEvent("atelier:valide"));
     await afficherMur();
   } catch (erreur) {
     console.error(erreur);
