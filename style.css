@@ -228,6 +228,6 @@ a { color: var(--encre); }
 }
 .infos .statut.fait { background: #4f6b3a; color: #fff; }
 .infos .actions { justify-content: flex-start; align-items: center; gap: .25rem; }
-.infos .actions a.lien { padding: 0 .5rem; font-size: .9rem; }
+.infos .actions a.lien { display: inline-flex; align-items: center; padding: 0 .5rem; font-size: .9rem; }
 .spotify { padding: .5rem .8rem; border-radius: 2rem; background: #1ed760; color: #000; font-size: .85rem; font-weight: 600; text-decoration: none; }
 .credits { margin-top: 2rem; font-size: .75rem; text-align: center; }
