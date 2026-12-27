@@ -167,3 +167,29 @@ input[type="file"] { padding: .6rem 0; font-size: .9rem; }
 .vide { text-align: center; font-family: var(--main); font-size: 1.4rem; }
 .photo.image { padding: 0; overflow: hidden; grid-template: 100% / 100%; }
 .polaroid .note { margin-top: .25rem; font-size: .85rem; text-align: center; white-space: pre-wrap; }
+
+/* Compteur de streak */
+.suivi { margin-top: 1rem; text-align: center; }
+.suivi p { margin: 0; }
+.compteur { font-family: var(--main); font-size: 1.5rem; }
+.compteur b { font-size: 2.75rem; color: var(--rouge); }
+
+/* Onglets */
+.onglets { display: flex; gap: .5rem; margin-bottom: 2rem; }
+.onglets button { margin: 0; background: var(--papier); color: var(--encre); }
+.onglets button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+
+/* Planning des semaines */
+.annees { display: flex; align-items: center; justify-content: space-between; }
+.annees h2 { margin: 0; }
+.annees button:disabled { opacity: .25; cursor: default; }
+.legende-planning { text-align: center; font-size: .85rem; }
+.mois h3 { font-family: var(--main); font-size: 1.5rem; margin: 1rem 0 .4rem; text-transform: capitalize; }
+.semaines { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; list-style: none; margin: 0; padding: 0; text-align: center; }
+.case { padding: .3rem 0; border: 1px dashed #b9a58a; border-radius: .4rem; }
+.case small { display: block; font-size: .7rem; }
+.case b { display: block; min-height: 1.5rem; font-size: 1.2rem; }
+.case.validee { background: #4f6b3a; border: 1px solid #4f6b3a; color: #fff; }
+.case.joker { background: #f0e1aa; border-style: solid; }
+.case.manquee { background: #ecd5cb; color: var(--rouge); border-color: var(--rouge); }
+.case.maintenant { outline: 3px solid var(--rouge); outline-offset: 1px; }

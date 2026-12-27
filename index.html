@@ -19,6 +19,10 @@
       <h2 id="numero">Cette semaine</h2>
       <p class="dates" id="dates"></p>
       <ol class="jours" id="jours"></ol>
+      <div class="suivi" id="suivi" hidden>
+        <p class="compteur"><b id="streak">0</b> <span id="streak-unite"></span></p>
+        <p id="joker"></p>
+      </div>
     </section>
 
     <form class="feuille" id="connexion" hidden>
@@ -29,6 +33,12 @@
     </form>
 
     <div id="atelier" hidden>
+      <nav class="onglets" aria-label="Vues">
+        <button type="button" id="onglet-carnet" aria-pressed="true">Carnet</button>
+        <button type="button" id="onglet-calendrier" aria-pressed="false">Planning</button>
+      </nav>
+
+      <div id="vue-carnet">
       <form class="feuille" id="formulaire">
         <label for="date">Date</label>
         <input id="date" type="date" required>
@@ -50,12 +60,26 @@
       <h2>Mon mur</h2>
       <ul class="mur" id="mur"></ul>
       <p class="vide" id="vide" hidden>Ton premier polaroïd apparaîtra ici.</p>
+      </div>
+
+      <section class="feuille" id="vue-calendrier" hidden>
+        <div class="annees">
+          <button type="button" class="lien" id="annee-avant" aria-label="Année précédente">◀</button>
+          <h2 id="annee"></h2>
+          <button type="button" class="lien" id="annee-apres" aria-label="Année suivante">▶</button>
+        </div>
+        <p class="legende-planning">✓ validée · ★ joker · ✕ manquée · … en cours</p>
+        <div id="planning"></div>
+      </section>
+
       <p class="centre"><button type="button" class="lien" id="deconnexion">Se déconnecter</button></p>
     </div>
   </main>
 
   <script src="vendor/supabase-2.121.0.js"></script>
   <script src="config.js"></script>
+  <script src="dates.js"></script>
+  <script src="streak.js"></script>
   <script src="donnees.js"></script>
   <script src="photos.js"></script>
   <script src="app.js"></script>

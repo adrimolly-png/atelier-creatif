@@ -10,42 +10,8 @@ let utilisateur = null;
 let enModification = null;   // la création en cours de modification
 let photoChoisie = null;     // promesse de la nouvelle photo réduite
 let photoRetiree = false;
-
-// ---------- Dates ----------
-
-// Les dates sont placées à midi, pour éviter les pièges de l'heure d'été
-function lundiDe(date) {
-  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
-  d.setDate(d.getDate() - (d.getDay() + 6) % 7);
-  return d;
-}
-
-function plusJours(date, n) {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-
-// Date → "2026-12-27" (heure du téléphone)
-function enTexte(d) {
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()]
-    .map(n => String(n).padStart(2, "0")).join("-");
-}
-
-// "2026-12-27" → Date
-function enDate(texte) {
-  const [a, m, j] = texte.split("-").map(Number);
-  return new Date(a, m - 1, j, 12);
-}
-
-// Numéro de semaine officiel (norme ISO) : c'est le jeudi qui décide de l'année
-function numeroSemaine(date) {
-  const jeudi = plusJours(lundiDe(date), 3);
-  const premierJanvier = new Date(jeudi.getFullYear(), 0, 1, 12);
-  return Math.floor(Math.round((jeudi - premierJanvier) / 864e5) / 7) + 1;
-}
-
-const format = (d, options) => d.toLocaleDateString("fr-FR", options);
+let creations = null;        // null tant que le mur n'est pas chargé
+let anneeAffichee = null;    // année montrée dans le planning
 
 // ---------- Affichage ----------
 
@@ -120,21 +86,108 @@ function polaroid(creation, lien) {
 async function afficherMur() {
   const pour = utilisateur.id;
   try {
-    const creations = await donnees.lister();
+    const liste = await donnees.lister();
     let liens = {};
     try {
-      liens = await donnees.liensPhotos(creations.map(c => c.photo).filter(Boolean));
+      liens = await donnees.liensPhotos(liste.map(c => c.photo).filter(Boolean));
     } catch (erreur) {
       console.error(erreur);   // le mur s'affiche quand même, sans les photos
     }
     if (utilisateur?.id !== pour) return;   // déconnexion entre-temps
-    $("mur").replaceChildren(...creations.map(c => polaroid(c, liens[c.photo])));
-    $("vide").hidden = creations.length > 0;
+    creations = liste;
+    afficherSuivi();
+    $("mur").replaceChildren(...liste.map(c => polaroid(c, liens[c.photo])));
+    $("vide").hidden = liste.length > 0;
   } catch (erreur) {
     console.error(erreur);
     $("message").textContent = "Impossible de charger ton mur. Vérifie la connexion puis recharge la page.";
   }
 }
+
+// ---------- Streak et planning ----------
+
+const ETATS = {
+  validee: { signe: "✓", nom: "validée" },
+  joker:   { signe: "★", nom: "protégée par le joker" },
+  manquee: { signe: "✕", nom: "manquée" },
+  encours: { signe: "…", nom: "en cours" },
+  avenir:  { signe: "", nom: "à venir" },
+};
+
+function afficherSuivi() {
+  $("suivi").hidden = !creations;
+  $("planning").replaceChildren();
+  if (!creations) return;
+
+  const aujourdhui = new Date();
+  const { streak, etats, jokerDisponible } = calculerStreak(creations.map(c => c.date), aujourdhui);
+  const commence = enTexte(aujourdhui) >= DEBUT_SUIVI;
+
+  $("streak").textContent = streak;
+  $("streak-unite").textContent = streak > 1 ? "semaines d'affilée" : "semaine d'affilée";
+  $("joker").textContent = !commence
+    ? "Le suivi commence le " + format(enDate(DEBUT_SUIVI), { day: "numeric", month: "long", year: "numeric" }) + "."
+    : "Joker de " + format(plusJours(lundiDe(aujourdhui), 3), { month: "long" }) + " : " +
+      (jokerDisponible ? "disponible" : "utilisé");
+
+  afficherPlanning(etats);
+}
+
+// Les semaines d'une année, rangées par mois (celui du jeudi, comme pour le joker)
+function afficherPlanning(etats) {
+  const premiere = enDate(DEBUT_SUIVI).getFullYear();
+  const derniere = Math.max(premiere, plusJours(lundiDe(new Date()), 3).getFullYear());
+  anneeAffichee = Math.min(derniere, Math.max(premiere, anneeAffichee ?? derniere));
+  $("annee").textContent = anneeAffichee;
+  $("annee-avant").disabled = anneeAffichee === premiere;
+  $("annee-apres").disabled = anneeAffichee === derniere;
+
+  const mois = new Map();
+  for (let lundi = enDate(DEBUT_SUIVI); ; lundi = plusJours(lundi, 7)) {
+    const jeudi = plusJours(lundi, 3);
+    if (jeudi.getFullYear() > anneeAffichee) break;
+    if (jeudi.getFullYear() < anneeAffichee) continue;
+
+    const nom = format(jeudi, { month: "long" });
+    if (!mois.has(nom)) mois.set(nom, element("ol", "semaines"));
+    const etat = etats.get(enTexte(lundi)) || "avenir";
+    const libelle = "Semaine " + numeroSemaine(lundi) + ", à partir du " +
+      format(lundi, { day: "numeric", month: "long" }) + " : " + ETATS[etat].nom;
+    const caseSemaine = element("li", "case " + etat);
+    if (enTexte(lundi) === enTexte(lundiDe(new Date()))) caseSemaine.classList.add("maintenant");
+    caseSemaine.setAttribute("aria-label", libelle);
+    caseSemaine.title = libelle;
+    caseSemaine.append(
+      element("small", "", "S" + numeroSemaine(lundi)),
+      element("b", "", ETATS[etat].signe),
+      element("small", "", format(lundi, { day: "numeric", month: "numeric" })),
+    );
+    mois.get(nom).append(caseSemaine);
+  }
+
+  for (const [nom, liste] of mois) {
+    const bloc = element("div", "mois");
+    bloc.append(element("h3", "", nom), liste);
+    $("planning").append(bloc);
+  }
+}
+
+function changerAnnee(pas) {
+  anneeAffichee += pas;
+  afficherSuivi();
+}
+
+function montrerVue(nom) {
+  for (const vue of ["carnet", "calendrier"]) {
+    $("vue-" + vue).hidden = vue !== nom;
+    $("onglet-" + vue).setAttribute("aria-pressed", vue === nom);
+  }
+}
+
+$("annee-avant").addEventListener("click", () => changerAnnee(-1));
+$("annee-apres").addEventListener("click", () => changerAnnee(1));
+$("onglet-carnet").addEventListener("click", () => montrerVue("carnet"));
+$("onglet-calendrier").addEventListener("click", () => montrerVue("calendrier"));
 
 // ---------- Formulaire ----------
 
@@ -186,6 +239,7 @@ function viderFormulaire() {
 }
 
 function commencerModification(creation) {
+  montrerVue("carnet");
   viderFormulaire();
   enModification = creation;
   // Affiche la photo actuelle, si la création en a une
@@ -304,6 +358,10 @@ function changerUtilisateur(nouveau) {
 
   $("mur").replaceChildren();
   $("vide").hidden = true;
+  creations = null;
+  anneeAffichee = null;
+  afficherSuivi();
+  montrerVue("carnet");
   $("message").textContent = "";
   viderFormulaire();
   if (nouveau) afficherMur();
@@ -321,5 +379,8 @@ donnees.surConnexion(changerUtilisateur);
 
 // Si la page reste ouverte d'un jour à l'autre, on met la semaine à jour au retour
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && new Date().toDateString() !== jourAffiche) afficherSemaine();
+  if (!document.hidden && new Date().toDateString() !== jourAffiche) {
+    afficherSemaine();
+    afficherSuivi();
+  }
 });
