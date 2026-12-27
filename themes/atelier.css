@@ -13,7 +13,7 @@
   .jours small { font-size: .7rem; text-transform: uppercase; }
   .jours b { font-family: var(--main); font-size: 1.5rem; }
   .jours .aujourdhui { background: var(--rouge); border: 1px solid var(--rouge); color: #fff; }
-  label { font-family: var(--main); font-size: 1.5rem; }
+  label, .avis legend { font-family: var(--main); font-size: 1.5rem; }
   input, select { border: 0; border-bottom: 1px solid #c9b99d; border-radius: 0; background: transparent; color: var(--encre); font: 1rem system-ui, sans-serif; }
   textarea { border: 0; color: var(--encre); font-family: var(--main); font-size: 1.5rem; line-height: 2rem; background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #c9b99d calc(2rem - 1px) 2rem); background-attachment: local; }
   button { border: 0; border-radius: .4rem; background: var(--encre); color: var(--papier); font-family: var(--main); font-size: 1.6rem; }

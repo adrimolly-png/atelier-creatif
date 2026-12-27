@@ -13,6 +13,8 @@ let photoRetiree = false;
 let creations = null;        // null tant que le mur n'est pas chargé
 let anneeAffichee = null;    // année montrée dans le planning
 
+const enNote = n => String(n).replace(".", ",");
+
 // ---------- Affichage ----------
 
 function element(balise, classe, texte) {
@@ -48,6 +50,25 @@ function afficherSemaine() {
   }
 }
 
+// Cinq étoiles, remplies selon la note (demi-étoiles comprises)
+function remplirEtoiles(zone, note) {
+  zone.style.setProperty("--part", (note || 0) / 5 * 100 + "%");
+}
+
+function avis(creation) {
+  const bloc = element("p", "appreciation");
+  if (creation.evaluation) {
+    const etoiles = element("span", "etoiles-note");
+    etoiles.setAttribute("role", "img");
+    etoiles.setAttribute("aria-label", "Note : " + enNote(creation.evaluation) + " sur 5");
+    remplirEtoiles(etoiles, creation.evaluation);
+    bloc.append(etoiles);
+  }
+  if (creation.coup_de_coeur) bloc.append(element("span", "badge coeur", "♥ Coup de cœur"));
+  bloc.append(element("span", "badge", creation.a_deux ? "À deux" : "En solo"));
+  return bloc;
+}
+
 function polaroid(creation, lien) {
   const li = element("li", "polaroid");
   const jour = enDate(creation.date);
@@ -77,6 +98,7 @@ function polaroid(creation, lien) {
     element("p", "titre", creation.titre),
     element("p", "legende", creation.type + " · sem. " + numeroSemaine(jour) + " · " +
       format(jour, { day: "numeric", month: "short", year: "numeric" })),
+    avis(creation),
     actions,
   );
   if (lien && creation.note) li.insertBefore(element("p", "note", creation.note), actions);
@@ -194,6 +216,33 @@ $("onglet-calendrier").addEventListener("click", () => montrerVue("calendrier"))
 
 // ---------- Formulaire ----------
 
+const noteChoisie = () => Number(document.querySelector('input[name="evaluation"]:checked')?.value) || null;
+
+function afficherNote() {
+  const note = noteChoisie();
+  remplirEtoiles($("apercu-note"), note);
+  $("valeur-note").textContent = note ? enNote(note) + " sur 5" : "Pas de note";
+  $("sans-note").hidden = !note;
+}
+
+// Une zone à toucher par demi-étoile, de 1 à 5 (la première étoile entière vaut 1)
+for (let note = 1; note <= 5; note += 0.5) {
+  const choix = element("input");
+  choix.type = "radio";
+  choix.name = "evaluation";
+  choix.value = note;
+  choix.setAttribute("aria-label", enNote(note) + " sur 5");
+  choix.style.left = (note === 1 ? 0 : (note - 0.5) * 20) + "%";
+  choix.style.width = (note === 1 ? 20 : 10) + "%";
+  choix.addEventListener("change", afficherNote);
+  $("apercu-note").after(choix);
+}
+
+$("sans-note").addEventListener("click", () => {
+  document.querySelector('input[name="evaluation"]:checked').checked = false;
+  afficherNote();
+});
+
 function montrerApercu(source) {
   const apercu = $("apercu");
   if (apercu.src.startsWith("blob:")) URL.revokeObjectURL(apercu.src);
@@ -236,6 +285,7 @@ function viderFormulaire() {
   montrerApercu(null);
   enModification = null;
   $("formulaire").reset();
+  afficherNote();
   $("date").value = enTexte(new Date());
   $("enregistrer").textContent = texteTheme("enregistrer", "Coller dans mon carnet");
   $("annuler").hidden = true;
@@ -252,6 +302,10 @@ function commencerModification(creation) {
     }).catch(console.error);
   }
   for (const nom of ["date", "titre", "note"]) $(nom).value = creation[nom];
+  for (const choix of document.getElementsByName("evaluation")) choix.checked = Number(choix.value) === Number(creation.evaluation);
+  afficherNote();
+  $("coup-de-coeur").checked = creation.coup_de_coeur;
+  $(creation.a_deux ? "a-deux" : "en-solo").checked = true;
   // Un type ajouté directement dans la base reste sélectionnable
   if (!TYPES.includes(creation.type)) $("type").add(new Option(creation.type));
   $("type").value = creation.type;
@@ -284,6 +338,9 @@ $("formulaire").addEventListener("submit", async event => {
     titre: $("titre").value.trim(),
     type: $("type").value,
     note: $("note").value.trim(),
+    evaluation: noteChoisie(),
+    coup_de_coeur: $("coup-de-coeur").checked,
+    a_deux: $("a-deux").checked,
   };
   if (!creation.titre) {
     $("message").textContent = "Donne un titre à ta création.";

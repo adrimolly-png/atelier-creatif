@@ -40,7 +40,7 @@
   .jours .aujourdhui { background: var(--ambre); border-color: var(--ambre); color: var(--bois); }
   .jours .aujourdhui small { color: var(--bois); }
 
-  label { font: 600 1.15rem var(--titres); letter-spacing: .02em; margin-top: 1.25rem; }
+  label, .avis legend { font: 600 1.15rem var(--titres); letter-spacing: .02em; margin-top: 1.25rem; }
   input, select, textarea {
     border: 1px solid var(--filet);
     border-radius: .7rem;
@@ -73,6 +73,9 @@
     flex: 1 1 auto; white-space: nowrap; text-decoration: none; padding-inline: .5rem;
   }
   .onglets button[aria-pressed="true"] { background: var(--ambre); color: var(--bois); }
+  .etoiles-choix, .etoiles-choix:focus-within { --etoile: var(--ambre); }
+  .avis, .coeur-choix { --etoile: var(--ambre); }
+  .coeur-pli { position: absolute; top: .6rem; right: .8rem; z-index: 3; color: var(--cire); font-size: 1.8rem; line-height: 1; }
   .espaces button { border: 1px solid var(--filet); border-radius: 2rem; background: var(--bois); color: var(--creme); font: 700 1rem var(--texte); }
   .espaces button[aria-pressed="true"] { background: var(--ambre); border-color: var(--ambre); color: var(--bois); }
 

@@ -61,6 +61,7 @@
       const date = new Date(creation.date + "T12:00:00")
         .toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
       enveloppe.append(el("rabat"), el("sceau", initiale), el("adresse", creation.titre), el("cachet", date));
+      if (creation.coup_de_coeur) enveloppe.append(el("coeur-pli", "♥"));
 
       const regler = ouverte => {
         li.classList.toggle("ouverte", ouverte);
