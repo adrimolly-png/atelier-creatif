@@ -8,19 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="base.css?v=11">
-  <link rel="stylesheet" href="themes/atelier.css?v=11">
-  <link rel="stylesheet" href="themes/coin-du-feu.css?v=11">
-  <link rel="stylesheet" href="themes/coin-du-feu-matieres.css?v=11">
-  <link rel="stylesheet" href="themes/coin-du-feu-bibliotheque.css?v=11">
-  <script src="themes/themes.js?v=11"></script>
-  <script src="themes/coin-du-feu.js?v=11"></script>
-  <script src="themes/coin-du-feu-bibliotheque.js?v=11"></script>
+  <link rel="stylesheet" href="base.css?v=12">
+  <link rel="stylesheet" href="themes/atelier.css?v=12">
+  <link rel="stylesheet" href="themes/coin-du-feu.css?v=12">
+  <link rel="stylesheet" href="themes/coin-du-feu-matieres.css?v=12">
+  <link rel="stylesheet" href="themes/coin-du-feu-bibliotheque.css?v=12">
+  <script src="themes/themes.js?v=12"></script>
+  <script src="themes/coin-du-feu.js?v=12"></script>
+  <script src="themes/coin-du-feu-bibliotheque.js?v=12"></script>
 </head>
 <body>
   <main>
     <h1>À découvrir</h1>
     <p class="devise"><a href="./">← Retour à mon atelier</a></p>
+
+    <div class="espaces" id="espaces" role="group" aria-label="Choisir l'espace" hidden></div>
 
     <p class="vide" id="non-connecte" hidden>Connecte-toi d'abord sur la <a href="./">page de l'atelier</a>.</p>
 
@@ -62,7 +64,7 @@
         <p class="message" id="message-categorie" role="status"></p>
       </form>
 
-      <h2>Ma liste</h2>
+      <h2 id="titre-liste">Ma liste</h2>
       <div class="filtres" id="filtres" role="group" aria-label="Filtrer par catégorie"></div>
       <div class="centre"><button type="button" class="lien" id="supprimer-categorie" hidden>Supprimer cette catégorie vide</button></div>
       <ul class="liste" id="liste"></ul>
@@ -76,10 +78,11 @@
       Livres : Google Books. Musique : Spotify.</p>
   </main>
 
-  <script src="vendor/supabase-2.121.0.js?v=11"></script>
-  <script src="config.js?v=11"></script>
-  <script src="donnees.js?v=11"></script>
-  <script src="decouvrir-donnees.js?v=11"></script>
-  <script src="decouvrir.js?v=11"></script>
+  <script src="vendor/supabase-2.121.0.js?v=12"></script>
+  <script src="config.js?v=12"></script>
+  <script src="donnees.js?v=12"></script>
+  <script src="decouvrir-donnees.js?v=12"></script>
+  <script src="espace.js?v=12"></script>
+  <script src="decouvrir.js?v=12"></script>
 </body>
 </html>

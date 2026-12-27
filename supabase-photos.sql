@@ -1,3 +1,4 @@
+-- ⚠️ Installation d'origine : ne pas relancer après supabase-deux-comptes.sql.
 -- Ajoute les photos. À coller dans Supabase : SQL Editor > New query > Run.
 -- Ne touche pas aux créations existantes, et peut être relancé sans erreur.
 

@@ -58,7 +58,7 @@ function polaroid(creation, lien) {
   retirer.addEventListener("click", () => retirerCreation(creation, retirer));
 
   const actions = element("div", "actions");
-  actions.append(modifier, retirer);
+  if (!espace.lectureSeule) actions.append(modifier, retirer);
 
   let cadre;
   if (lien) {
@@ -81,21 +81,21 @@ function polaroid(creation, lien) {
   );
   if (lien && creation.note) li.insertBefore(element("p", "note", creation.note), actions);
   // Le thème peut présenter la carte autrement
-  document.dispatchEvent(new CustomEvent("atelier:carte", { detail: { li, creation } }));
+  document.dispatchEvent(new CustomEvent("atelier:carte", { detail: { li, creation, initiale: espace.initiale(espace.proprietaire) } }));
   return li;
 }
 
 async function afficherMur() {
-  const pour = utilisateur.id;
+  const pour = espace.proprietaire;
   try {
-    const liste = await donnees.lister();
+    const liste = await donnees.lister(pour);
     let liens = {};
     try {
       liens = await donnees.liensPhotos(liste.map(c => c.photo).filter(Boolean));
     } catch (erreur) {
       console.error(erreur);   // le mur s'affiche quand même, sans les photos
     }
-    if (utilisateur?.id !== pour) return;   // déconnexion entre-temps
+    if (!utilisateur || espace.proprietaire !== pour) return;   // déconnexion ou autre espace entre-temps
     creations = liste;
     afficherSuivi();
     $("mur").replaceChildren(...liste.map(c => polaroid(c, liens[c.photo])));
@@ -307,7 +307,7 @@ $("formulaire").addEventListener("submit", async event => {
     }
     viderFormulaire();
     $("message").textContent = texteTheme("valide", "C'est collé !");
-    document.dispatchEvent(new CustomEvent("atelier:valide"));
+    document.dispatchEvent(new CustomEvent("atelier:valide", { detail: { initiale: espace.initiale(utilisateur.id) } }));
     await afficherMur();
   } catch (erreur) {
     console.error(erreur);
@@ -331,15 +331,56 @@ $("connexion").addEventListener("submit", async event => {
   event.preventDefault();
   const bouton = event.submitter;
   bouton.disabled = true;
-  $("message-connexion").textContent = "Envoi…";
+  $("message-connexion").textContent = "Connexion…";
   try {
-    await donnees.envoyerLien($("email").value.trim());
-    $("message-connexion").textContent = "Regarde tes e-mails et touche le lien.";
+    await donnees.seConnecter($("email").value.trim(), $("mot-de-passe").value);
+    $("connexion").reset();
+    $("message-connexion").textContent = "";
   } catch (erreur) {
     console.error(erreur);
     $("message-connexion").textContent = erreur.status === 429
-      ? "Trop de demandes. Patiente un peu avant de réessayer."
-      : "L'envoi a échoué. Vérifie l'adresse et ta connexion.";
+      ? "Trop d'essais. Patiente un peu avant de réessayer."
+      : erreur.code === "invalid_credentials"
+        ? "E-mail ou mot de passe incorrect."
+        : "La connexion a échoué. Vérifie ta connexion internet.";
+  }
+  bouton.disabled = false;
+});
+
+function fermerMotDePasse() {
+  $("form-mot-de-passe").reset();
+  $("form-mot-de-passe").hidden = true;
+  $("message-mot-de-passe").textContent = "";
+}
+
+$("changer-mot-de-passe").addEventListener("click", () => {
+  const ouvrir = $("form-mot-de-passe").hidden;
+  fermerMotDePasse();
+  $("form-mot-de-passe").hidden = !ouvrir;
+});
+
+$("form-mot-de-passe").addEventListener("submit", async event => {
+  event.preventDefault();
+  const message = $("message-mot-de-passe");
+  const nouveau = $("nouveau").value;
+  if (nouveau !== $("confirmation").value) {
+    message.textContent = "Les deux nouveaux mots de passe sont différents.";
+    return;
+  }
+  const bouton = event.submitter;
+  bouton.disabled = true;
+  message.textContent = "Changement…";
+  try {
+    await donnees.changerMotDePasse(utilisateur.email, $("actuel").value, nouveau);
+    $("form-mot-de-passe").reset();
+    message.textContent = "Mot de passe changé.";
+  } catch (erreur) {
+    console.error(erreur);
+    message.textContent =
+      erreur.code === "invalid_credentials" ? "Le mot de passe actuel est incorrect." :
+      erreur.code === "weak_password" ? "Ce mot de passe est trop faible. Allonge-le." :
+      erreur.code === "same_password" ? "Choisis un mot de passe différent de l'actuel." :
+      "Le changement a échoué. Réessaie.";
   }
   bouton.disabled = false;
 });
@@ -353,22 +394,34 @@ $("deconnexion").addEventListener("click", async () => {
   }
 });
 
-function changerUtilisateur(nouveau) {
+// Vide ce qui est affiché puis charge l'espace choisi. La saisie en cours est gardée.
+function afficherEspace() {
+  $("mur").replaceChildren();
+  $("vide").hidden = true;
+  creations = null;
+  anneeAffichee = null;
+  afficherSuivi();
+  const autre = espace.lectureSeule;
+  $("formulaire").hidden = autre;
+  $("titre-mur").textContent = autre ? "Son mur" : "Mon mur";
+  $("vide").textContent = autre ? "Rien ici pour l'instant."
+    : texteTheme("vide", "Ton premier polaroïd apparaîtra ici.");
+  if (utilisateur) afficherMur();
+}
+
+async function changerUtilisateur(nouveau) {
   const memePersonne = utilisateur && nouveau && utilisateur.id === nouveau.id;
   utilisateur = nouveau;
   $("connexion").hidden = !!nouveau;
   $("atelier").hidden = !nouveau;
   if (memePersonne) return;   // simple renouvellement de session : on garde la saisie
 
-  $("mur").replaceChildren();
-  $("vide").hidden = true;
-  creations = null;
-  anneeAffichee = null;
-  afficherSuivi();
   montrerVue("carnet");
   $("message").textContent = "";
   viderFormulaire();
-  if (nouveau) afficherMur();
+  fermerMotDePasse();
+  await espace.ouvrir(nouveau?.id || null, afficherEspace);
+  if (utilisateur?.id === nouveau?.id) afficherEspace();
 }
 
 // ---------- Démarrage ----------
@@ -376,9 +429,6 @@ function changerUtilisateur(nouveau) {
 $("type").replaceChildren(new Option("Choisir…", ""), ...TYPES.map(t => new Option(t)));
 afficherSemaine();
 
-if (donnees.erreurDeLien) {
-  $("message-connexion").textContent = "Ce lien n'est plus valable. Demandes-en un nouveau.";
-}
 donnees.surConnexion(changerUtilisateur);
 
 // Si la page reste ouverte d'un jour à l'autre, on met la semaine à jour au retour

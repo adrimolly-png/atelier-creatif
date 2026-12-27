@@ -45,6 +45,8 @@
   a { color: var(--encre); }
   .onglets a { border-radius: .4rem; background: var(--papier); font-family: var(--main); font-size: 1.4rem; text-decoration: none; }
   .resultats button { background: #e9dfca; color: var(--encre); font: .95rem system-ui, sans-serif; }
+  .espaces button { background: var(--papier); color: var(--encre); }
+  .espaces button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
   .filtres button { background: var(--papier); color: var(--encre); }
   .filtres button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
   .fiche { background: var(--papier); box-shadow: 0 4px 10px rgb(60 35 10 / .25); }

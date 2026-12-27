@@ -1,9 +1,5 @@
 // Tous les échanges avec Supabase passent par ce fichier.
 
-// Si le lien magique est périmé ou déjà utilisé, Supabase le signale dans l'adresse.
-// On le lit avant de créer le client, qui peut modifier l'adresse.
-const erreurDeLien = new URLSearchParams(location.hash.slice(1)).get("error_description");
-
 const client = supabase.createClient(CONFIG.url, CONFIG.cle);
 
 // Les liens vers les photos privées sont temporaires. On les garde en mémoire pour
@@ -28,8 +24,6 @@ function garderLiens(liens) {
 }
 
 const donnees = {
-  erreurDeLien,
-
   // Appelle « action » avec l'utilisateur connecté, ou null
   surConnexion(action) {
     client.auth.onAuthStateChange((_evenement, session) => {
@@ -38,12 +32,22 @@ const donnees = {
     });
   },
 
-  async envoyerLien(email) {
-    const { error } = await client.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: location.origin + location.pathname },
-    });
+  async seConnecter(email, motDePasse) {
+    const { error } = await client.auth.signInWithPassword({ email, password: motDePasse });
     if (error) throw error;
+  },
+
+  // On revérifie le mot de passe actuel avant d'en mettre un nouveau
+  async changerMotDePasse(email, actuel, nouveau) {
+    await this.seConnecter(email, actuel);
+    const { error } = await client.auth.updateUser({ password: nouveau });
+    if (error) throw error;
+  },
+
+  async membres() {
+    const { data, error } = await client.from("membres").select("user_id, prenom");
+    if (error) throw error;
+    return data;
   },
 
   // « local » : ne déconnecte que cet appareil
@@ -53,10 +57,11 @@ const donnees = {
     garderLiens({});
   },
 
-  async lister() {
+  async lister(proprietaire) {
     const { data, error } = await client
       .from("creations")
       .select("id, date, titre, type, note, photo")
+      .eq("user_id", proprietaire)
       .order("date", { ascending: false })
       .order("created_at", { ascending: false });
     if (error) throw error;

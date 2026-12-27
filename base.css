@@ -65,6 +65,12 @@ input[type="file"] { padding: .6rem 0; }
 .spotify { padding: .5rem .8rem; }
 .credits { margin-top: 2rem; text-align: center; }
 
+/* « Mon espace / Son espace » */
+.espaces { display: flex; justify-content: center; gap: .5rem; margin-bottom: 1.75rem; }
+.espaces button { width: auto; min-height: 2.75rem; margin: 0; padding: 0 1.1rem; }
+/* Chez l'autre : consultation seulement */
+:root[data-espace="autre"] .raccourci { display: none !important; }
+
 /* Choix du thème, en bas de page */
 .choix-theme { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 2rem; }
 .choix-theme label { margin: 0; }

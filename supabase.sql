@@ -1,3 +1,4 @@
+-- ⚠️ Installation d'origine : ne pas relancer après supabase-deux-comptes.sql.
 -- À coller dans Supabase : SQL Editor > New query > Run.
 -- À exécuter une seule fois.
 

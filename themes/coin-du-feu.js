@@ -50,7 +50,7 @@
   function brancher() {
     const ouvertes = new Set();   // restent ouvertes quand le mur est redessiné
 
-    document.addEventListener("atelier:carte", ({ detail: { li, creation } }) => {
+    document.addEventListener("atelier:carte", ({ detail: { li, creation, initiale } }) => {
       const lettre = document.createElement("div");
       lettre.className = "lettre";
       lettre.append(...li.childNodes);
@@ -60,7 +60,7 @@
       enveloppe.className = "enveloppe";
       const date = new Date(creation.date + "T12:00:00")
         .toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-      enveloppe.append(el("rabat"), el("sceau", "A"), el("adresse", creation.titre), el("cachet", date));
+      enveloppe.append(el("rabat"), el("sceau", initiale), el("adresse", creation.titre), el("cachet", date));
 
       const regler = ouverte => {
         li.classList.toggle("ouverte", ouverte);
@@ -80,11 +80,11 @@
 
     // ---------- Un sceau se pose à la validation ----------
 
-    document.addEventListener("atelier:valide", () => {
+    document.addEventListener("atelier:valide", ({ detail: { initiale } }) => {
       if (moinsAnimer.matches) return;
       const scene = el("tampon");
       scene.setAttribute("aria-hidden", "true");
-      scene.append(el("sceau", "A"));
+      scene.append(el("sceau", initiale));
       for (let i = 0; i < 12; i++) {
         const etincelle = el("etincelle");
         const angle = (i / 12) * 2 * Math.PI;

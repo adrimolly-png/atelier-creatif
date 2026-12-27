@@ -73,6 +73,8 @@
     flex: 1 1 auto; white-space: nowrap; text-decoration: none; padding-inline: .5rem;
   }
   .onglets button[aria-pressed="true"] { background: var(--ambre); color: var(--bois); }
+  .espaces button { border: 1px solid var(--filet); border-radius: 2rem; background: var(--bois); color: var(--creme); font: 700 1rem var(--texte); }
+  .espaces button[aria-pressed="true"] { background: var(--ambre); border-color: var(--ambre); color: var(--bois); }
 
   /* ---------- Streak ---------- */
   .suivi { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--filet); }

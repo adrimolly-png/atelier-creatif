@@ -61,7 +61,7 @@ function afficherListe() {
   $("liste").replaceChildren(...visibles.map(carte));
   document.dispatchEvent(new CustomEvent("atelier:liste"));
   $("vide").hidden = visibles.length > 0;
-  $("supprimer-categorie").hidden = !(perso.some(c => c.id === filtre) && visibles.length === 0);
+  $("supprimer-categorie").hidden = espace.lectureSeule || !(perso.some(c => c.id === filtre) && visibles.length === 0);
 }
 
 function carte(e) {
@@ -81,9 +81,12 @@ function carte(e) {
   texte.append(creer("p", "petit", toutes().find(c => c.valeur === cleDe(e))?.nom || ""));
 
   const decouvert = e.statut === "decouvert";
-  const statut = bouton(decouvert ? "✓ Découvert" : "À découvrir", "statut" + (decouvert ? " fait" : ""),
-    () => agir(statut, () => decouvertes.enregistrer({ statut: decouvert ? "a_decouvrir" : "decouvert" }, e.id)));
-  statut.title = "Toucher pour changer le statut";
+  const texteStatut = decouvert ? "✓ Découvert" : "À découvrir";
+  const classeStatut = "statut" + (decouvert ? " fait" : "");
+  const statut = espace.lectureSeule ? creer("p", classeStatut, texteStatut)
+    : bouton(texteStatut, classeStatut,
+        () => agir(statut, () => decouvertes.enregistrer({ statut: decouvert ? "a_decouvrir" : "decouvert" }, e.id)));
+  if (!espace.lectureSeule) statut.title = "Toucher pour changer le statut";
   texte.append(statut);
 
   const actions = creer("div", "actions");
@@ -95,7 +98,7 @@ function carte(e) {
     a.rel = "noopener noreferrer";
     actions.append(a);
   }
-  actions.append(
+  if (!espace.lectureSeule) actions.append(
     bouton("Modifier", "lien", () => modifier(e)),
     bouton("Retirer", "lien", event => {
       if (!confirm("Retirer « " + e.titre + " » ?")) return;
@@ -125,10 +128,10 @@ async function agir(element, action) {
 }
 
 async function charger() {
-  const pour = utilisateur?.id;
+  const pour = espace.proprietaire;
   try {
-    const [c, e] = await Promise.all([decouvertes.categories(), decouvertes.lister()]);
-    if (utilisateur?.id !== pour) return;
+    const [c, e] = await Promise.all([decouvertes.categories(pour), decouvertes.lister(pour)]);
+    if (!utilisateur || espace.proprietaire !== pour) return;
     perso = c;
     elements = e;
     afficherCategories();
@@ -320,18 +323,30 @@ $("supprimer-categorie").addEventListener("click", event => {
   });
 });
 
-donnees.surConnexion(nouveau => {
+// Vide la liste puis charge l'espace choisi
+function afficherEspace() {
+  perso = [];
+  elements = [];
+  filtre = "";
+  vider();
+  $("message").textContent = "";
+  const autre = espace.lectureSeule;
+  $("formulaire").hidden = autre;
+  $("nouvelle-categorie").hidden = autre;
+  $("titre-liste").textContent = autre ? "Sa liste" : "Ma liste";
+  afficherCategories();
+  afficherListe();
+  if (utilisateur) charger();
+}
+
+donnees.surConnexion(async nouveau => {
   const memePersonne = utilisateur && nouveau && utilisateur.id === nouveau.id;
   utilisateur = nouveau;
   $("non-connecte").hidden = !!nouveau;
   $("contenu").hidden = !nouveau;
   if (memePersonne) return;
-  perso = [];
-  elements = [];
-  vider();
-  afficherCategories();
-  afficherListe();
-  if (nouveau) charger();
+  await espace.ouvrir(nouveau?.id || null, afficherEspace);
+  if (utilisateur?.id === nouveau?.id) afficherEspace();
 });
 
 afficherCategories();
